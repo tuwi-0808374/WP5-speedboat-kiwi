@@ -11,11 +11,11 @@ class ui {
 }
 
 class LevelManager {
--pool of levelblock array's
-+randomise given array's()
-+Define boundaries()
-+Generate race way()
-+set finish line()
+-pool_of_levelblock_array's
++randomise_given_array's()
++define_boundaries()
++Generate_race_way()
++set_finish_line()
 +set_start_position()
 }
 
@@ -25,7 +25,6 @@ class GameObject {
 -Color : STRING
 -Position x,y : INTEGER
 -Effect : type
--Velocity type
 -image : pygame.Surface
 -rect : pygame.Rect
 -screen : pygame.Surface
