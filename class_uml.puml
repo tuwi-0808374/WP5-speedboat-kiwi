@@ -1,0 +1,74 @@
+@startuml
+@startuml
+left to right direction
+
+class GameObject {
+  -image : pygame.Surface
+  -rect : pygame.Rect
+  -screen : pygame.Surface
+  -name : STRING
+  -sprite_width : INTEGER
+  -sprite_height : INTEGER
+  +__init__(position, screen)
+  +update()
+  +draw(render_pos)
+}
+
+class Rock {
+  -name : STRING
+  +__init__(position, screen)
+}
+
+class Racer {
+  -velocity : LIST[INTEGER]
+  -max_speed : INTEGER
+  -acceleration : FLOAT
+  -name : STRING
+  -sprite_width : INTEGER
+  -sprite_height : INTEGER
+  +__init__(position, screen)
+  +update()
+  +draw(render_pos)
+}
+
+class Player {
+  -name : STRING
+  -vertical_speed : INTEGER
+  +__init__(position, screen)
+  +handle_input(keys)
+  +move_right()
+}
+
+class GameManager {
+  -screen : pygame.Surface
+  -player : Player
+  -background : Background
+  -running : BOOLEAN
+  -game_state : INTEGER
+  -clock : pygame.time.Clock
+  -game_objects : pygame.sprite.Group
+  +__init__()
+  +handle_input()
+  +update()
+  +render()
+  +run()
+}
+
+class Background {
+  -screen : pygame.Surface
+  -sprite : pygame.Surface
+  -sprite_width : INTEGER
+  +__init__(screen)
+  +draw(player_x)
+}
+
+GameObject <|-- Rock
+GameObject <|-- Racer
+Racer <|-- Player
+GameManager o--> "1" Player
+GameManager o--> "1" Background
+GameManager o--> "*" GameObject : game_objects
+
+@enduml
+
+@enduml
