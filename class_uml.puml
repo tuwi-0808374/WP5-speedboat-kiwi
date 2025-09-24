@@ -1,74 +1,127 @@
 @startuml
-@startuml
 left to right direction
 
-class GameObject {
-  -image : pygame.Surface
-  -rect : pygame.Rect
-  -screen : pygame.Surface
-  -name : STRING
-  -sprite_width : INTEGER
-  -sprite_height : INTEGER
-  +__init__(position, screen)
-  +update()
-  +draw(render_pos)
+class LevelBlock{
+ -layout: 2D array
+ -difficulty: STRING()
+'dit heeft uiteindelijk te maken met een game object
+}
+class ui {
+'communiceerd met de game manager
 }
 
-class Rock {
-  -name : STRING
-  +__init__(position, screen)
+class LevelManager {
+-pool of levelblock array's
++randomise given array's()
++Define boundaries()
++Generate race way()
++set finish line()
++set_start_position()
+}
+
+class GameObject {
+-id : INTEGER
+-name : STRING
+-Color : STRING
+-Position x,y : INTEGER
+-Effect : type
+-Velocity type
+-image : pygame.Surface
+-rect : pygame.Rect
+-screen : pygame.Surface
+-name : STRING
+-sprite_width : INTEGER
+-sprite_height : INTEGER
++__init__(position, screen)
++update()
++draw(render_pos)
+}
+class Obstacle {
 }
 
 class Racer {
-  -velocity : LIST[INTEGER]
-  -max_speed : INTEGER
-  -acceleration : FLOAT
-  -name : STRING
-  -sprite_width : INTEGER
-  -sprite_height : INTEGER
-  +__init__(position, screen)
-  +update()
-  +draw(render_pos)
+-velocity : LIST[INTEGER]
+-max_speed : INTEGER
+-acceleration : FLOAT
+-name : STRING
+-sprite_width : INTEGER
+-sprite_height : INTEGER
++__init__(position, screen)
++update()
++draw(render_pos)
++move_right()
++move_up()
++move_down()
++get_racer_position()
++racer_collisie_check(position_player, position obstacle)
++update_racer_speed(velocity)
+}
+
+class Npc {
+-difficulty: STRING
+-hit chance: INTEGER
++get random position()
++get_ai_state()
++set_ai_state()
++check_for_objects()
++avoid_objects()
 }
 
 class Player {
-  -name : STRING
-  -vertical_speed : INTEGER
-  +__init__(position, screen)
-  +handle_input(keys)
-  +move_right()
+-name : STRING
+-vertical_speed : INTEGER
++__init__(position, screen)
++handle_input(keys)
++get_player_input()
+
 }
 
 class GameManager {
-  -screen : pygame.Surface
-  -player : Player
-  -background : Background
-  -running : BOOLEAN
-  -game_state : INTEGER
-  -clock : pygame.time.Clock
-  -game_objects : pygame.sprite.Group
-  +__init__()
-  +handle_input()
-  +update()
-  +render()
-  +run()
+-screen : pygame.Surface
+-player : Player
+-background : Background
+-running : BOOLEAN
+-game_state : INTEGER
+-clock : pygame.time.Clock
+-game_objects : pygame.sprite.Group
++__init__()
++handle_input()
++update()
++render()
++run()
++set_timer()
++get_current_time()
++stop_time()
++save_player_time_to_leaderboard()
++set_game_state()
++get_game_state()
++get_racer_rank
++sort_racer_rank()
++set_settings()
++get_settings()
+'misschien dit een andere class maken?
++pause_game()
++resume_game()
++quit_game()
++restart_game()
++start_game()
++show_leaderboard()
 }
 
 class Background {
-  -screen : pygame.Surface
-  -sprite : pygame.Surface
-  -sprite_width : INTEGER
-  +__init__(screen)
-  +draw(player_x)
+-screen : pygame.Surface
+-sprite : pygame.Surface
+-sprite_width : INTEGER
++__init__(screen)
++draw(player_x)
 }
 
-GameObject <|-- Rock
 GameObject <|-- Racer
+Racer <|-- Npc
 Racer <|-- Player
 GameManager o--> "1" Player
 GameManager o--> "1" Background
 GameManager o--> "*" GameObject : game_objects
-
-@enduml
-
+GameObject <|-- Obstacle
+LevelManager <|-- LevelBlock
 @enduml
