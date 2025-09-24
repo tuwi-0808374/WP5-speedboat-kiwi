@@ -1,0 +1,20 @@
+import pygame
+import constants
+
+class GameObject(pygame.sprite.Sprite):
+    def __init__(self, position, screen):
+        super().__init__()
+        self.image = pygame.Surface((50, 50))
+        self.image.fill((255, 255, 255))
+        self.rect = self.image.get_rect()
+        self.rect.topleft = position
+        self.screen = screen
+        self.name = "Game Object"
+        self.sprite_width = 50
+        self.sprite_height = 50
+
+    def update(self):
+        pass
+
+    def draw(self, render_pos):
+        pass
