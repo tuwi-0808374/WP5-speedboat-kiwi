@@ -2,35 +2,40 @@
 left to right direction
 
 class LevelBlock{
- -layout: 2D array
- -difficulty: STRING()
+ -layout: 2d_array
+ -difficulty: string
 'dit heeft uiteindelijk te maken met een game object
 }
-class ui {
+class Ui {
 'communiceerd met de game manager
++display_leaderboard()
+'miscchien grappig om de player speed rechts onder in het scherm te tonen of zo
++get_player_speed()
++display_player_speed()
 }
 
 class LevelManager {
--pool_of_levelblock_array's
-+randomise_given_array's()
+'ligt aan wat voor difficulty er is gekozen
+-pool_of_level_blocks
++randomise_given_arrays()
 +define_boundaries()
-+Generate_race_way()
++generate_race_way()
 +set_finish_line()
 +set_start_position()
 }
 
 class GameObject {
--id : INTEGER
--name : STRING
--Color : STRING
--Position x,y : INTEGER
--Effect : type
--image : pygame.Surface
--rect : pygame.Rect
--screen : pygame.Surface
--name : STRING
--sprite_width : INTEGER
--sprite_height : INTEGER
+-id : integer
+-name : string
+-color : string
+-position_x : integer
+-position_y : integer
+-effect : type
+-image : pygame_surface
+-rect : pygame_rect
+-screen : pygame_surface
+-sprite_width : integer
+-sprite_height : integer
 +__init__(position, screen)
 +update()
 +draw(render_pos)
@@ -39,12 +44,12 @@ class Obstacle {
 }
 
 class Racer {
--velocity : LIST[INTEGER]
--max_speed : INTEGER
--acceleration : FLOAT
--name : STRING
--sprite_width : INTEGER
--sprite_height : INTEGER
+-velocity : list[integer]
+-max_speed : integer
+-acceleration : float
+-name : string
+-sprite_width : integer
+-sprite_height : integer
 +__init__(position, screen)
 +update()
 +draw(render_pos)
@@ -57,9 +62,9 @@ class Racer {
 }
 
 class Npc {
--difficulty: STRING
--hit chance: INTEGER
-+get random position()
+-difficulty: string
+-hit_chance: integer
++get_random_position()
 +get_ai_state()
 +set_ai_state()
 +check_for_objects()
@@ -67,22 +72,21 @@ class Npc {
 }
 
 class Player {
--name : STRING
--vertical_speed : INTEGER
+-name : string
+-vertical_speed : integer
 +__init__(position, screen)
 +handle_input(keys)
 +get_player_input()
-
 }
 
 class GameManager {
--screen : pygame.Surface
+-screen : pygame_surface
 -player : Player
 -background : Background
--running : BOOLEAN
--game_state : INTEGER
--clock : pygame.time.Clock
--game_objects : pygame.sprite.Group
+-running : boolean
+-game_state : integer
+-clock : pygame_clock
+-game_objects : pygame_sprite_group
 +__init__()
 +handle_input()
 +update()
@@ -94,17 +98,16 @@ class GameManager {
 +save_player_time_to_leaderboard()
 +set_game_state()
 +get_game_state()
-+get_racer_rank
++get_racer_rank()
 +sort_racer_rank()
 +set_settings()
 +get_settings()
-'misschien dit een andere class maken?
+'misschien dit een andere class maken? class gamestate of iets in die richting
 +pause_game()
 +resume_game()
 +quit_game()
 +restart_game()
 +start_game()
-+show_leaderboard()
 }
 
 class Background {
