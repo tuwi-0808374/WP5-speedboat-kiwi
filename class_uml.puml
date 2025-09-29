@@ -50,6 +50,8 @@ class Racer {
 -name : string
 -sprite_width : integer
 -sprite_height : integer
+-position_x : integer
+-position_y : integer
 +__init__(position, screen)
 +update()
 +draw(render_pos)

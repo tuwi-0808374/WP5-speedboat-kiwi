@@ -1,0 +1,36 @@
+from classes.racer import Racer
+import pygame
+import pytest
+import math
+
+@pytest.fixture
+def racer():
+    pygame.init()
+    screen = pygame.display.set_mode((100, 100))
+    r = Racer((0, 0), screen)
+    yield r
+    pygame.quit()
+
+# this test checks if the racers current position is higher
+def test_move_right_acceleration(racer):
+
+    for x in range(3):
+        racer.move_right()
+        racer.update()
+
+    assert racer.velocity[0] == (racer.acceleration * 3), "Racer accelerates at correct speed."
+
+def test_move_right_max_speed(racer):
+    for x in range(50):
+        racer.move_right()
+        racer.update()
+    assert racer.velocity[0] == racer.max_speed, "velocity doesnt go above max speed"
+
+
+def test_move_up_acceleration(racer):
+    # this condition means the racer is moving down
+    racer.velocity = (0, -800)
+    for x in range(3):
+        racer.move_up()
+
+    assert racer.velocity[1] > 0 , "racer moves up"
