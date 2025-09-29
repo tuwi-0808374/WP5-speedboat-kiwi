@@ -14,15 +14,11 @@ class GameManager:
 
         self.set_difficulty = "easy"
         self.npc_racers = pygame.sprite.Group()
-
-        self.npc = Npc((100, 30), self.screen, 'npc1', self.set_difficulty)
-        self.npc_racers.add(self.npc)
-        self.npc = Npc((100, 180), self.screen, 'npc2', self.set_difficulty)
-        self.npc_racers.add(self.npc)
-        self.npc = Npc((100, 390), self.screen, 'npc3', self.set_difficulty)
-        self.npc_racers.add(self.npc)
-        self.npc = Npc((100, 530), self.screen, 'npc4', self.set_difficulty)
-        self.npc_racers.add(self.npc)
+        position_y_list = [30,180,390,530]
+        for i in range(4):
+            self.npc = Npc((100, position_y_list[i]), self.screen, f'npc{i+1}', self.set_difficulty)
+            self.npc_racers.add(self.npc)
+        print(self.npc_racers.sprites())
 
         self.background = Background(self.screen)
         self.running = True
@@ -51,7 +47,10 @@ class GameManager:
     def update(self):
         self.player.update()
         self.game_objects.update()
+        for npc in self.npc_racers:
+            npc.brain()
         self.npc_racers.update()
+
 
         for sprite in self.game_objects:
             if self.player.rect.colliderect(sprite.rect):

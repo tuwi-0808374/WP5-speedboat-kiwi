@@ -18,9 +18,15 @@ class Npc(Racer):
         elif self.difficulty == "hard":
             self.hit_chance = 20
 
-
-
     def draw_vision_square(self, adjusted_x):
-
         self.vision_square = pygame.Rect((int(adjusted_x + 300), int(self.position_y)), (50, 50))
         pygame.draw.rect(self.screen, (0, 0, 0), self.vision_square)
+
+    # def check_for_obsticals(self):
+
+
+    def brain(self):
+        self.draw_vision_square(self.position_x)
+        self.move_right()
+
+
