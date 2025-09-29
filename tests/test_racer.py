@@ -23,14 +23,20 @@ def test_move_right_acceleration(racer):
 def test_move_right_max_speed(racer):
     for x in range(50):
         racer.move_right()
-        racer.update()
+
     assert racer.velocity[0] == racer.max_speed, "velocity doesnt go above max speed"
 
 
-def test_move_up_acceleration(racer):
+def test_move_up(racer):
     # this condition means the racer is moving down
-    racer.velocity = (0, -800)
+    racer.velocity = [0, -800]
     for x in range(3):
         racer.move_up()
-
     assert racer.velocity[1] > 0 , "racer moves up"
+
+def test_move_down(racer):
+    # this condition means the racer is moving up
+    racer.velocity = [0, 800]
+    for x in range(3):
+        racer.move_down()
+        assert racer.velocity[1] < 0, "racer moves down"

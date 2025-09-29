@@ -10,11 +10,30 @@ class Racer(pygame.sprite.Sprite):
         self.rect.topleft = position
         self.screen = screen
         self.velocity = [0, 0]
-        self.max_speed = 10
-        self.acceleration = 0.2
+        self.max_speed = 20
+        self.acceleration = 5
         self.name = "Racer"
         self.sprite_width = 50
         self.sprite_height = 50
+        self.position_x = position[0]
+        self.position_y = position[1]
+
+    def move_right(self):
+        if self.velocity[0] < self.max_speed and (self.velocity[0] + self.acceleration) < self.max_speed:
+            self.velocity[0] += self.acceleration
+        elif self.velocity != self.max_speed:
+            max_acceleration = self.max_speed - self.velocity[0]
+            self.velocity[0] += max_acceleration
+
+    def move_up(self):
+        if self.velocity[1] < 0:
+            self.velocity[1] = 0
+        self.velocity[1] += 10
+
+    def move_down(self):
+        if self.velocity[1] > 0:
+            self.velocity[1] = 0
+        self.velocity[1] -= -10
 
     def update(self):
         self.rect.x += self.velocity[0]
