@@ -3,13 +3,12 @@ from enum import Enum
 
 
 class Difficulty(Enum):
-    NORMAL = 0
-    LOW = 1
-    MEDIUM = 2
-    HIGH = 3
+    EASY = 0
+    NORMAL = 1
+    HARD = 2
 
 class LevelBlock:
-    def __init__(self):
-        self.layout = [[]]
-        self.difficulty = Difficulty.NORMAL
+    def __init__(self, layout, difficulty):
+        self.layout = layout
+        self.difficulty = difficulty
 
