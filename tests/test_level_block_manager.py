@@ -14,6 +14,7 @@ class TestLevelBlockManager:
         self.level_manager = LevelManager()
 
     def test_load_level_data(self, setup):
+        """Check if level data are loaded correctly"""
         assert len(self.level_manager.level_blocks) > 0
 
     def test_if_level_block_contains_a_1(self, setup):

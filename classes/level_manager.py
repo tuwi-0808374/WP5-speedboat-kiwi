@@ -6,6 +6,7 @@ import constants
 
 class LevelManager:
     def __init__(self):
+        self.level_blocks = []
         self.load_level_data()
 
     def load_level_data(self):
