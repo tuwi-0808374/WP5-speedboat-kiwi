@@ -1,17 +1,18 @@
 @startuml
 left to right direction
 
-class LevelBlock{
- -layout: 2d_array
- -difficulty: string
-'dit heeft uiteindelijk te maken met een game object
-}
 class Ui {
 'communiceerd met de game manager
 +display_leaderboard()
 'miscchien grappig om de player speed rechts onder in het scherm te tonen of zo
 +get_player_speed()
 +display_player_speed()
+}
+
+class LevelBlock{
+ -layout: 2d_array
+ -difficulty: string
+'dit heeft uiteindelijk te maken met een game object
 }
 
 class LevelManager {
