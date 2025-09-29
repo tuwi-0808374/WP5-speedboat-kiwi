@@ -89,6 +89,7 @@ class GameManager {
 -running : boolean
 -game_state : integer
 -clock : pygame_clock
+-difficulty: string
 -game_objects : pygame_sprite_group
 +__init__()
 +handle_input()
