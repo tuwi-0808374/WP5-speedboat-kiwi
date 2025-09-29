@@ -41,6 +41,7 @@ class GameObject {
 +draw(render_pos)
 }
 class Obstacle {
++racer_collision_check()
 }
 
 class Racer {
@@ -59,7 +60,7 @@ class Racer {
 +move_up()
 +move_down()
 +get_racer_position()
-+racer_collisie_check(position_player, position obstacle)
++racer_collisie_response()
 +update_racer_speed(velocity)
 }
 

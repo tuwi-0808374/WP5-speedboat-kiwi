@@ -32,11 +32,16 @@ def test_move_up(racer):
     racer.velocity = [0, -800]
     for x in range(3):
         racer.move_up()
-    assert racer.velocity[1] > 0 , "racer moves up"
+    assert racer.velocity[1] > 0 , "racer velocity to go up"
 
 def test_move_down(racer):
     # this condition means the racer is moving up
     racer.velocity = [0, 800]
     for x in range(3):
         racer.move_down()
-        assert racer.velocity[1] < 0, "racer moves down"
+        assert racer.velocity[1] < 0, "racer velocity to go down"
+
+def test_collision_response(racer):
+    racer.velocity[0] = 18
+    racer.collision_response()
+    assert racer.velocity[0] == 10, "forward velocity is halved and rounded to closest number thats able to be devided by 5"

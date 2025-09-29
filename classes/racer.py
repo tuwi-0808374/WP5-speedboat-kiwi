@@ -35,6 +35,12 @@ class Racer(pygame.sprite.Sprite):
             self.velocity[1] = 0
         self.velocity[1] -= -10
 
+    # if a racer htis an object there forward velocity gets halved
+    def collision_response(self):
+        new_velocity = self.velocity[0] / 2
+        # rounds the new velocity to the closest number devisable by 5
+        self.velocity[0] = 5 * round(new_velocity/ 5)
+
     def update(self):
         self.rect.x += self.velocity[0]
         self.rect.y = max(0, min(self.rect.y, constants.SCREEN_HEIGHT - 30))
