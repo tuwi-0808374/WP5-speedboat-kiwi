@@ -4,6 +4,7 @@ from classes.rock import Rock
 from constants import *
 from classes.player import Player
 from classes.background import Background
+from classes.level_manager import LevelManager
 
 class GameManager:
     def __init__(self):
@@ -16,14 +17,17 @@ class GameManager:
 
         self.game_objects = pygame.sprite.Group()
 
-        self.rock = Rock((400, 30), self.screen)
-        self.game_objects.add(self.rock)
-        self.rock = Rock((800, 50), self.screen)
-        self.game_objects.add(self.rock)
-        self.rock = Rock((400, 400), self.screen)
-        self.game_objects.add(self.rock)
-        self.rock = Rock((700, 100), self.screen)
-        self.game_objects.add(self.rock)
+        # self.rock = Rock((400, 30), self.screen)
+        # self.game_objects.add(self.rock)
+        # self.rock = Rock((800, 50), self.screen)
+        # self.game_objects.add(self.rock)
+        # self.rock = Rock((400, 400), self.screen)
+        # self.game_objects.add(self.rock)
+        # self.rock = Rock((700, 100), self.screen)
+        # self.game_objects.add(self.rock)
+
+        self.level_manager = LevelManager()
+
 
     def handle_input(self):
         for event in pygame.event.get():

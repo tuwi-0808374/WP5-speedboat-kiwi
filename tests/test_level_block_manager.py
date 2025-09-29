@@ -11,14 +11,9 @@ class TestLevelBlockManager:
 
     @pytest.fixture
     def setup(self):
-        self.level_blocks = []
-        for block in constants.LEVEL_BLOCK_LAYOUTS:
-            new_block = LevelBlock(block["layout"], block["difficulty"])
-            self.level_blocks.append(new_block)
+        self.level_manager = LevelManager()
 
-        self.level_manager = LevelManager(self.level_blocks)
-
-    def test_setup(self, setup):
+    def test_load_level_data(self, setup):
         assert len(self.level_manager.level_blocks) > 0
 
     def test_if_level_block_contains_a_1(self, setup):
