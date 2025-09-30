@@ -1,6 +1,7 @@
 import random
 
-from classes.level_block import LevelBlock, Difficulty
+from classes.level_block import LevelBlock
+from classes.enums import Difficulty
 import constants
 
 

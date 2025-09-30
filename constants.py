@@ -1,4 +1,4 @@
-from classes.level_block import Difficulty
+from classes.enums import Difficulty
 
 SCREEN_WIDTH = 600
 SCREEN_HEIGHT = 600
