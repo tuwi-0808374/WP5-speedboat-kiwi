@@ -4,7 +4,8 @@ import constants
 from classes import level_manager
 
 from classes.level_manager import LevelManager
-from classes.level_block import LevelBlock, Difficulty
+from classes.level_block import LevelBlock
+from classes.enums import Difficulty
 
 
 class TestLevelBlockManager:
