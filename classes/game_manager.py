@@ -14,6 +14,7 @@ class GameManager:
 
         self.set_difficulty = "easy"
         self.npc_racers = pygame.sprite.Group()
+
         position_y_list = [30,180,390,530]
         for i in range(4):
             self.npc = Npc((100, position_y_list[i]), self.screen, f'npc{i+1}', self.set_difficulty)
@@ -54,7 +55,9 @@ class GameManager:
 
         for sprite in self.game_objects:
             if self.player.rect.colliderect(sprite.rect):
-                print("Game Over")
+                for npc in self.npc_racers:
+                    npc.brain()
+
 
     def render(self):
         pygame.font.init()
