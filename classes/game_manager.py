@@ -29,17 +29,7 @@ class GameManager:
         self.game_state = 0
         self.clock = pygame.time.Clock()
 
-
         self.game_objects = pygame.sprite.Group()
-
-        # self.rock = Rock((400, 30), self.screen)
-        # self.game_objects.add(self.rock)
-        # self.rock = Rock((800, 50), self.screen)
-        # self.game_objects.add(self.rock)
-        # self.rock = Rock((400, 400), self.screen)
-        # self.game_objects.add(self.rock)
-        # self.rock = Rock((700, 100), self.screen)
-        # self.game_objects.add(self.rock)
 
         self.level_manager = LevelManager()
         race_way = self.level_manager.generate_race_way(10, difficulty=Difficulty.EASY)

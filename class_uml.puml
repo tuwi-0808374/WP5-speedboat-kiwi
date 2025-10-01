@@ -12,17 +12,15 @@ class Ui {
 class LevelBlock{
  -layout: 2d_array
  -difficulty: string
-'dit heeft uiteindelijk te maken met een game object
 }
 
 class LevelManager {
 'ligt aan wat voor difficulty er is gekozen
--pool_of_level_blocks
-+randomise_given_arrays()
-+define_boundaries()
+-level_blocks
++load_level_data()
 +generate_race_way()
-+set_finish_line()
-+set_start_position()
++add_finish_block()
++add_start_block()
 }
 
 class GameObject {

@@ -16,9 +16,6 @@ class LevelManager:
             new_block = LevelBlock(block["layout"], block["difficulty"])
             self.level_blocks.append(new_block)
 
-    def define_boundaries(self):
-        pass
-
     def generate_race_way(self, length: int, difficulty: Difficulty):
         race_way = []
         pool = []
@@ -29,8 +26,12 @@ class LevelManager:
             race_way.append(random.choice(pool))
         return race_way
 
-    def set_finish_line(self):
+    def add_finish_block(self):
+        new_block = LevelBlock(constants.FINISH_BLOCK["layout"], constants.FINISH_BLOCK["difficulty"])
+        self.level_blocks.append(new_block)
         pass
 
-    def set_start_position(self):
+    def add_start_block(self):
+        new_block = LevelBlock(constants.START_BLOCK["layout"], constants.START_BLOCK["difficulty"])
+        self.level_blocks.append(new_block)
         pass
