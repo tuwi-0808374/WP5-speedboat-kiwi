@@ -1,4 +1,4 @@
-@startuml
+-@startuml
 left to right direction
 
 class Ui {
@@ -105,14 +105,17 @@ class GameManager {
 +get_game_state()
 +get_racer_rank()
 +sort_racer_rank()
-+set_settings()
-+get_settings()
 'misschien dit een andere class maken? class gamestate of iets in die richting
-+pause_game()
-+resume_game()
-+quit_game()
-+restart_game()
-+start_game()
+}
+
+class GameState {
+    +set_settings()
+    +get_settings()
+    +pause_game()
+    +resume_game()
+    +quit_game()
+    +restart_game()
+    +start_game()
 }
 
 class Background {
@@ -125,6 +128,7 @@ class Background {
 
 GameObject <|-- Racer
 Racer <|-- Npc
+GameManager <|-- GameState
 Racer <|-- Player
 GameManager o--> "1" Player
 GameManager o--> "1" Background
