@@ -4,7 +4,7 @@ import constants
 class GameObject(pygame.sprite.Sprite):
     def __init__(self, position, screen):
         super().__init__()
-        self.image = pygame.Surface((50, 50))
+        self.image = pygame.Surface((constants.TILE_SIZE, constants.TILE_SIZE))
         self.image.fill((255, 255, 255))
         self.rect = self.image.get_rect()
         self.rect.topleft = position

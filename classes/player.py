@@ -5,6 +5,7 @@ class Player(Racer):
     def __init__(self, position, screen):
         super().__init__(position, screen)
         self.name = "Player"
+        self.image.fill((255, 0, 255))
         self.vertical_speed = 5
 
     def handle_input(self, keys: pygame.key) -> None:
