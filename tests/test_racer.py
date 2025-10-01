@@ -21,7 +21,7 @@ def test_move_right_acceleration(racer):
     assert racer.velocity[0] == (racer.acceleration * 3), "Racer accelerates at correct speed."
 
 def test_move_right_max_speed(racer):
-    for x in range(50):
+    for x in range(500):
         racer.move_right()
 
     assert racer.velocity[0] == racer.max_speed, "velocity doesnt go above max speed"

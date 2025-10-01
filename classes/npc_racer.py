@@ -6,16 +6,16 @@ class Npc(Racer):
         super().__init__(position, screen)
         self.image.fill((255, 255, 0))
         self.name = name
-        self.difficulty = difficulty
+        self.difficulty = difficulty.value
         self.hit_chance = 0
         self.vision_square = pygame.Rect
 
     def set_difficulty(self):
-        if self.difficulty == "easy":
+        if self.difficulty == 0:
             self.hit_chance = 80
-        elif self.difficulty == "medium":
+        elif self.difficulty == 1:
             self.hit_chance = 50
-        elif self.difficulty == "hard":
+        elif self.difficulty == 2:
             self.hit_chance = 20
 
     def draw_vision_square(self, adjusted_x):
