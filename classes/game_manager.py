@@ -4,6 +4,9 @@ from classes.rock import Rock
 from constants import *
 from classes.player import Player
 from classes.background import Background
+from classes.level_manager import LevelManager
+from classes.level_block import LevelBlock
+from classes.rock import Rock
 
 class GameManager:
     def __init__(self):
@@ -16,14 +19,25 @@ class GameManager:
 
         self.game_objects = pygame.sprite.Group()
 
-        self.rock = Rock((400, 30), self.screen)
-        self.game_objects.add(self.rock)
-        self.rock = Rock((800, 50), self.screen)
-        self.game_objects.add(self.rock)
-        self.rock = Rock((400, 400), self.screen)
-        self.game_objects.add(self.rock)
-        self.rock = Rock((700, 100), self.screen)
-        self.game_objects.add(self.rock)
+        # self.rock = Rock((400, 30), self.screen)
+        # self.game_objects.add(self.rock)
+        # self.rock = Rock((800, 50), self.screen)
+        # self.game_objects.add(self.rock)
+        # self.rock = Rock((400, 400), self.screen)
+        # self.game_objects.add(self.rock)
+        # self.rock = Rock((700, 100), self.screen)
+        # self.game_objects.add(self.rock)
+
+        self.level_manager = LevelManager()
+        race_way = self.level_manager.generate_race_way(10, difficulty=Difficulty.EASY)
+        for block_index, block in enumerate(race_way):
+            for x in range(len(block.layout)):
+                for y in range(len(block.layout[0])):
+                    if block.layout[x][y] == 1:
+                        rock = Rock((block_index * len(block.layout[0]) * TILE_SIZE + y * TILE_SIZE, x * TILE_SIZE),
+                                    self.screen)
+                        self.game_objects.add(rock)
+
 
     def handle_input(self):
         for event in pygame.event.get():
