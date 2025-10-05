@@ -39,9 +39,14 @@ class GameObject {
 +update()
 +draw(render_pos)
 }
-class Obstacle {
+class Rock {
 +racer_collision_check()
 }
+class Finish {
+-finished_racers: Array
++racer_collision_check()
+}
+
 
 class Racer {
 -velocity : list[integer]
@@ -126,11 +131,12 @@ class Background {
 
 GameObject <|-- Racer
 Racer <|-- Npc
-GameManager <|-- GameState
+GameManager o-- GameState
 Racer <|-- Player
 GameManager o--> "1" Player
 GameManager o--> "1" Background
 GameManager o--> "*" GameObject : game_objects
-GameObject <|-- Obstacle
-LevelManager <|-- LevelBlock
+GameObject <|-- Rock
+GameObject <|-- Finish
+LevelManager o-- LevelBlock
 @enduml
