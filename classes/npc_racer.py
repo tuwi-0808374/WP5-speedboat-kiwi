@@ -29,7 +29,8 @@ class Npc(Racer):
         self.draw_vision_square(self.position_x)
         self.move_right()
         if self.vision_square.colliderect:
-            print(self.vision_square)
+            # print(self.vision_square)
             # self.move_down()
+            pass
 
 

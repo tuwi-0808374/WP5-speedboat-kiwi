@@ -8,6 +8,7 @@ from classes.background import Background
 from classes.level_manager import LevelManager
 from classes.level_block import LevelBlock
 from classes.rock import Rock
+from classes.finish import Finish
 
 class GameManager:
     def __init__(self):
@@ -17,18 +18,13 @@ class GameManager:
         self.set_difficulty = "easy"
         self.npc_racers = pygame.sprite.Group()
 
-        # position_y_list = [30,180,390,530]
-        # for i in range(4):
-        #     self.npc = Npc((100, position_y_list[i]), self.screen, f'npc{i+1}', self.set_difficulty)
-        #     self.npc_racers.add(self.npc)
-        # print(self.npc_racers.sprites())
-
         self.background = Background(self.screen)
         self.running = True
         self.game_state = 0
         self.clock = pygame.time.Clock()
 
         self.game_objects = pygame.sprite.Group()
+        self.finish_objects = pygame.sprite.Group()
 
         self.level_manager = LevelManager()
 
@@ -47,7 +43,13 @@ class GameManager:
 
             # end block, finish line
             elif block_index == len(race_way) - 1:
-                pass
+                for x in range(len(block.layout)):
+                    for y in range(len(block.layout[0])):
+                        if block.layout[x][y] == 10:
+                            position = (block_index * len(block.layout[0]) * TILE_SIZE + y * TILE_SIZE, x * TILE_SIZE)
+                            finish = Finish(position, self.screen)
+                            self.finish_objects.add(finish)
+                            self.game_objects.add(finish)
 
             # the middle of the raceway
             else:
@@ -79,6 +81,16 @@ class GameManager:
                 for npc in self.npc_racers:
                     npc.brain()
 
+        # Check if any racer collides with the finish line
+        for finish in self.finish_objects:
+            # Player
+            if finish.rect.colliderect(self.player.rect):
+                self.player.reached_finish()
+
+            # Other racers
+            collided_npcs = pygame.sprite.spritecollide(finish, self.npc_racers, False)
+            for npc in collided_npcs:
+                npc.reached_finish()
 
     def render(self):
         pygame.font.init()
@@ -110,3 +122,7 @@ class GameManager:
             self.update()
             self.render()
             self.clock.tick(FPS)
+
+    # return the current time of the current race
+    def get_current_race_time(self):
+        pass

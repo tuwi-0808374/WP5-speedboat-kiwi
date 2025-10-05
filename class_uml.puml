@@ -40,11 +40,8 @@ class GameObject {
 +draw(render_pos)
 }
 class Rock {
-+racer_collision_check()
 }
 class Finish {
--finished_racers: Array
-+racer_collision_check()
 }
 
 
@@ -57,6 +54,7 @@ class Racer {
 -sprite_height : integer
 -position_x : integer
 -position_y : integer
+-finished: boolean
 +__init__(position, screen)
 +update()
 +draw(render_pos)
