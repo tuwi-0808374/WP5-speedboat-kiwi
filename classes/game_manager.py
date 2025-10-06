@@ -18,7 +18,7 @@ class GameManager:
 
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
-        self.set_difficulty = "easy"
+        self.set_difficulty = Difficulty.EASY
 
         self.npc_racers = pygame.sprite.Group()
         self.all_racers = pygame.sprite.Group()
