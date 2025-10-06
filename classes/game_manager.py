@@ -104,6 +104,8 @@ class GameManager:
                     npc.reached_finish(finished_time)
 
             if self.all_racers_finished():
+                self.show_best_time()
+
                 self.game_state.set_state(1)
 
         elif self.game_state.get_state() == 1:
@@ -117,6 +119,11 @@ class GameManager:
                 return False
         return True
 
+    def show_best_time(self):
+        sorted_racers = sorted(self.all_racers, key=lambda x: x.finished_time, reverse=False)
+        print("Here are the results...:")
+        for racer in sorted_racers:
+            print(f"racer: {racer.name} time: {racer.finished_time}")
 
     def render(self):
         pygame.font.init()
