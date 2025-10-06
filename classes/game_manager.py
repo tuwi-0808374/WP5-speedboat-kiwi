@@ -25,41 +25,36 @@ class GameManager:
 
         self.game_objects = pygame.sprite.Group()
         self.finish_objects = pygame.sprite.Group()
-
         self.level_manager = LevelManager()
 
+        self.create_race_way()
+
+    def create_race_way(self):
+
         race_way = self.level_manager.generate_race_way(10, difficulty=Difficulty.EASY)
+
         for block_index, block in enumerate(race_way):
-            # start block, player and npc starting positions
-            if block_index == 0:
-                for x in range(len(block.layout)):
-                    for y in range(len(block.layout[0])):
-                        position = (block_index * len(block.layout[0]) * TILE_SIZE + y * TILE_SIZE, x * TILE_SIZE)
+            for x in range(len(block.layout)):
+                for y in range(len(block.layout[0])):
+                    position = (block_index * len(block.layout[0]) * TILE_SIZE + y * TILE_SIZE, x * TILE_SIZE)
+                    # start positions
+                    if block_index == 0:
                         if block.layout[x][y] == 1:
                             self.player = Player(position, self.screen)
                         if block.layout[x][y] > 1:
-                            self.npc = Npc(position, self.screen, f'npc{block_index + 1}', self.set_difficulty)
+                            self.npc = Npc(position, self.screen, f'npc{block.layout[x][y]}', self.set_difficulty)
                             self.npc_racers.add(self.npc)
-
-            # end block, finish line
-            elif block_index == len(race_way) - 1:
-                for x in range(len(block.layout)):
-                    for y in range(len(block.layout[0])):
+                    # finish line
+                    elif block_index == len(race_way) - 1:
                         if block.layout[x][y] == 10:
-                            position = (block_index * len(block.layout[0]) * TILE_SIZE + y * TILE_SIZE, x * TILE_SIZE)
                             finish = Finish(position, self.screen)
                             self.finish_objects.add(finish)
                             self.game_objects.add(finish)
-
-            # the middle of the raceway
-            else:
-                for x in range(len(block.layout)):
-                    for y in range(len(block.layout[0])):
+                    # middle part raceway
+                    else:
                         if block.layout[x][y] == 1:
-                            position = (block_index * len(block.layout[0]) * TILE_SIZE + y * TILE_SIZE, x * TILE_SIZE)
                             rock = Rock(position, self.screen)
                             self.game_objects.add(rock)
-
 
     def handle_input(self):
         for event in pygame.event.get():
