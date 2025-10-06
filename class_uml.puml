@@ -89,7 +89,7 @@ class GameManager {
 -player : Player
 -background : Background
 -running : boolean
--game_state : integer
+-game_state : GameState
 -clock : pygame_clock
 -difficulty: string
 -game_objects : pygame_sprite_group
@@ -102,14 +102,15 @@ class GameManager {
 +get_current_time()
 +stop_time()
 +save_player_time_to_leaderboard()
-+set_game_state()
-+get_game_state()
 +get_racer_rank()
 +sort_racer_rank()
++all_racers_finsihed()
 'misschien dit een andere class maken? class gamestate of iets in die richting
 }
 
 class GameState {
+    +set_game_state()
+    +get_game_state()
     +set_settings()
     +get_settings()
     +pause_game()
