@@ -55,7 +55,7 @@ class GameManager:
                     for y in range(len(block.layout[0])):
                         if block.layout[x][y] == 1:
                             position = (block_index * len(block.layout[0]) * TILE_SIZE + y * TILE_SIZE, x * TILE_SIZE)
-                            rock = Rock(position, self.screen)
+                            rock = Rock(position, self.screen, self.player)
                             self.game_objects.add(rock)
 
 
@@ -68,7 +68,11 @@ class GameManager:
 
     def update(self):
         self.player.update()
+
+        for game_object in self.game_objects:
+            game_object.game_object_collision()
         self.game_objects.update()
+
         for npc in self.npc_racers:
             npc.brain()
         self.npc_racers.update()
