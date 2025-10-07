@@ -3,13 +3,11 @@ import random
 import pygame
 
 from classes.game_state import GameState
-from classes.rock import Rock
 from constants import *
 from classes.player import Player
 from classes.npc_racer import Npc
 from classes.background import Background
 from classes.level_manager import LevelManager
-from classes.level_block import LevelBlock
 from classes.rock import Rock
 from classes.finish import Finish
 
@@ -31,8 +29,8 @@ class GameManager:
 
         self.clock = pygame.time.Clock()
 
-
         self.game_objects = pygame.sprite.Group()
+        self.game_object_list = []
         self.finish_objects = pygame.sprite.Group()
         self.level_manager = LevelManager()
 
@@ -53,10 +51,9 @@ class GameManager:
                             self.all_racers.add(self.player)
                         if block.layout[x][y] > 1:
                             self.npc = Npc(position, self.screen, f'npc{block.layout[x][y]}', self.set_difficulty)
-
                             # giving different speed to test the finsih time
                             self.npc.max_speed = random.randint( 10, 20 )
-
+                            self.npc.set_difficulty()
                             self.npc_racers.add(self.npc)
                             self.all_racers.add(self.npc)
                     # finish line
@@ -70,6 +67,8 @@ class GameManager:
                         if block.layout[x][y] == 1:
                             rock = Rock(position, self.screen)
                             self.game_objects.add(rock)
+                            self.game_object_list.append(rock.rect)
+
 
 
     def handle_input(self):
@@ -83,8 +82,12 @@ class GameManager:
         if self.game_state.get_state() == 0:
             self.player.update()
             self.game_objects.update()
+
             for npc in self.npc_racers:
-                npc.brain()
+
+                npc.draw_vision_square(npc.rect.x, npc.rect.y)
+
+                npc.brain(self.game_object_list)
             self.npc_racers.update()
 
 
@@ -141,9 +144,15 @@ class GameManager:
         for npc in self.npc_racers:
             adjusted_x = npc.rect.x - (self.player.rect.x - 100)
             text_surface = my_font.render(f"{npc.name}", False, (0, 0, 0))
-            npc.draw_vision_square(adjusted_x)
+            npc.draw_vision_square(adjusted_x, npc.rect.y)
+
+            # print(npc.vision_square)
+            # pygame.draw.rect(self.screen, (0, 0, 0), npc.vision_square)
+
             self.screen.blit(npc.image, (adjusted_x, npc.rect.y))
             self.screen.blit(text_surface, (adjusted_x, npc.rect.y))
+
+
 
         for sprite in self.game_objects:
             adjusted_x = sprite.rect.x - (self.player.rect.x - 100)

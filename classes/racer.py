@@ -28,14 +28,15 @@ class Racer(pygame.sprite.Sprite):
             self.velocity[0] += max_acceleration
 
     def move_up(self):
-        if self.velocity[1] < 0:
-            self.velocity[1] = 0
-        self.velocity[1] += 10
+
+        self.velocity[1] = 10
+        self.rect.y -= self.velocity[1]
+
 
     def move_down(self):
-        if self.velocity[1] > 0:
-            self.velocity[1] = 0
-        self.velocity[1] -= 10
+
+        self.velocity[1] = -10
+        self.rect.y -= self.velocity[1]
 
     # if a racer htis an object there forward velocity gets halved
     def collision_response(self):
