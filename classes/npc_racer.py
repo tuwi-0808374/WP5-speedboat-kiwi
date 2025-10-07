@@ -1,4 +1,5 @@
 from classes.racer import Racer
+from constants import Difficulty
 import pygame
 
 class Npc(Racer):
@@ -11,11 +12,11 @@ class Npc(Racer):
         self.vision_square = pygame.Rect
 
     def set_difficulty(self):
-        if self.difficulty == "easy":
+        if self.difficulty == Difficulty.EASY:
             self.hit_chance = 80
-        elif self.difficulty == "medium":
+        elif self.difficulty == Difficulty.NORMAL:
             self.hit_chance = 50
-        elif self.difficulty == "hard":
+        elif self.difficulty == Difficulty.HARD:
             self.hit_chance = 20
 
     def draw_vision_square(self, adjusted_x):
@@ -29,7 +30,8 @@ class Npc(Racer):
         self.draw_vision_square(self.position_x)
         self.move_right()
         if self.vision_square.colliderect:
-            print(self.vision_square)
+            # print(self.vision_square)
             # self.move_down()
+            pass
 
 
