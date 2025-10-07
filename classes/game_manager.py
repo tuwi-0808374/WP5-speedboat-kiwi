@@ -1,5 +1,8 @@
+import random
+
 import pygame
 
+from classes.game_state import GameState
 from classes.rock import Rock
 from constants import *
 from classes.player import Player
@@ -8,47 +11,65 @@ from classes.background import Background
 from classes.level_manager import LevelManager
 from classes.level_block import LevelBlock
 from classes.rock import Rock
-from classes.enums import *
+from classes.finish import Finish
 
 class GameManager:
     def __init__(self):
 
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-        self.player = Player((100, SCREEN_HEIGHT / 2), self.screen)
-        self.npc_racers = pygame.sprite.Group()
 
-        position_y_list = [30,180,390,530]
-        for i in range(4):
-            self.npc = Npc((100, position_y_list[i]), self.screen, f'npc{i+1}', Difficulty.EASY)
-            self.npc_racers.add(self.npc)
-        print(self.npc_racers.sprites())
+        self.set_difficulty = Difficulty.EASY
+
+        self.npc_racers = pygame.sprite.Group()
+        self.all_racers = pygame.sprite.Group()
 
         self.background = Background(self.screen)
         self.running = True
-        self.game_state = 0
+
+        self.game_state = GameState()
+        self.game_state.set_state(0)
+
         self.clock = pygame.time.Clock()
 
 
         self.game_objects = pygame.sprite.Group()
-
-        # self.rock = Rock((400, 30), self.screen)
-        # self.game_objects.add(self.rock)
-        # self.rock = Rock((800, 50), self.screen)
-        # self.game_objects.add(self.rock)
-        # self.rock = Rock((400, 400), self.screen)
-        # self.game_objects.add(self.rock)
-        # self.rock = Rock((700, 100), self.screen)
-        # self.game_objects.add(self.rock)
-
+        self.finish_objects = pygame.sprite.Group()
         self.level_manager = LevelManager()
+
+        self.create_race_way()
+
+    def create_race_way(self):
+
         race_way = self.level_manager.generate_race_way(10, difficulty=Difficulty.EASY)
+
         for block_index, block in enumerate(race_way):
             for x in range(len(block.layout)):
                 for y in range(len(block.layout[0])):
-                    if block.layout[x][y] == 1:
-                        rock = Rock((block_index * len(block.layout[0]) * TILE_SIZE + y * TILE_SIZE, x * TILE_SIZE),
-                                    self.screen)
-                        self.game_objects.add(rock)
+                    position = (block_index * len(block.layout[0]) * TILE_SIZE + y * TILE_SIZE, x * TILE_SIZE)
+                    # start positions
+                    if block_index == 0:
+                        if block.layout[x][y] == 1:
+                            self.player = Player(position, self.screen)
+                            self.all_racers.add(self.player)
+                        if block.layout[x][y] > 1:
+                            self.npc = Npc(position, self.screen, f'npc{block.layout[x][y]}', self.set_difficulty)
+
+                            # giving different speed to test the finsih time
+                            self.npc.max_speed = random.randint( 10, 20 )
+
+                            self.npc_racers.add(self.npc)
+                            self.all_racers.add(self.npc)
+                    # finish line
+                    elif block_index == len(race_way) - 1:
+                        if block.layout[x][y] == 10:
+                            finish = Finish(position, self.screen)
+                            self.finish_objects.add(finish)
+                            self.game_objects.add(finish)
+                    # middle part raceway
+                    else:
+                        if block.layout[x][y] == 1:
+                            rock = Rock(position, self.screen)
+                            self.game_objects.add(rock)
 
 
     def handle_input(self):
@@ -59,18 +80,52 @@ class GameManager:
         self.player.handle_input(keys)
 
     def update(self):
-        self.player.update()
-        self.game_objects.update()
+        if self.game_state.get_state() == 0:
+            self.player.update()
+            self.game_objects.update()
+            for npc in self.npc_racers:
+                npc.brain()
+            self.npc_racers.update()
+
+
+            for sprite in self.game_objects:
+                if self.player.rect.colliderect(sprite.rect):
+                    for npc in self.npc_racers:
+                        npc.brain()
+
+            # Check if any racer collides with the finish line
+            for finish in self.finish_objects:
+                finished_time = pygame.time.get_ticks()
+                # Player
+                if finish.rect.colliderect(self.player.rect):
+                    self.player.reached_finish(finished_time)
+
+                # Other racers
+                collided_npcs = pygame.sprite.spritecollide(finish, self.npc_racers, False)
+                for npc in collided_npcs:
+                    npc.reached_finish(finished_time)
+
+            if self.all_racers_finished():
+                self.show_best_time()
+
+                self.game_state.set_state(1)
+
+        elif self.game_state.get_state() == 1:
+            pass
+
+    def all_racers_finished(self):
+        if not self.player.finished:
+            return False
         for npc in self.npc_racers:
-            npc.brain()
-        self.npc_racers.update()
+            if not npc.finished:
+                return False
+        return True
 
-
-        for sprite in self.game_objects:
-            if self.player.rect.colliderect(sprite.rect):
-                for npc in self.npc_racers:
-                    npc.brain()
-
+    def show_best_time(self):
+        sorted_racers = sorted(self.all_racers, key=lambda x: x.finished_time, reverse=False)
+        print("Here are the results...:")
+        for racer in sorted_racers:
+            print(f"racer: {racer.name} time: {racer.finished_time}")
 
     def render(self):
         pygame.font.init()
@@ -93,6 +148,10 @@ class GameManager:
         for sprite in self.game_objects:
             adjusted_x = sprite.rect.x - (self.player.rect.x - 100)
             self.screen.blit(sprite.image, (adjusted_x, sprite.rect.y))
+
+        if self.game_state.get_state() == 1:
+            # show the scores
+            pass
 
         pygame.display.flip()
 

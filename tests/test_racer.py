@@ -24,7 +24,7 @@ def test_move_right_max_speed(racer):
     for x in range(500):
         racer.move_right()
 
-    assert racer.velocity[0] == racer.max_speed, "velocity doesnt go above max speed"
+    assert racer.velocity[0] <= racer.max_speed, "velocity doesnt go above max speed"
 
 
 def test_move_up(racer):

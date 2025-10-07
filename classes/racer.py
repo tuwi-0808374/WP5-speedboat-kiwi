@@ -17,6 +17,8 @@ class Racer(pygame.sprite.Sprite):
         self.sprite_height = 50
         self.position_x = position[0]
         self.position_y = position[1]
+        self.finished = False
+        self.finished_time = 0.0
 
     def move_right(self):
         if self.velocity[0] < self.max_speed and (self.velocity[0] + self.acceleration) < self.max_speed:
@@ -47,3 +49,11 @@ class Racer(pygame.sprite.Sprite):
 
     def draw(self, render_pos):
         pass
+
+    def reached_finish(self, finished_time):
+        if not self.finished:
+            self.finished = True
+            self.finished_time = finished_time
+            print(f"{self.name} has reached the finish in {finished_time} seconds.")
+            return True
+        return False

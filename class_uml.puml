@@ -12,17 +12,15 @@ class Ui {
 class LevelBlock{
  -layout: 2d_array
  -difficulty: string
-'dit heeft uiteindelijk te maken met een game object
 }
 
 class LevelManager {
 'ligt aan wat voor difficulty er is gekozen
--pool_of_level_blocks
-+randomise_given_arrays()
-+define_boundaries()
+-level_blocks
++load_level_data()
 +generate_race_way()
-+set_finish_line()
-+set_start_position()
++add_finish_block()
++add_start_block()
 }
 
 class GameObject {
@@ -41,9 +39,11 @@ class GameObject {
 +update()
 +draw(render_pos)
 }
-class Obstacle {
-+racer_collision_check()
+class Rock {
 }
+class Finish {
+}
+
 
 class Racer {
 -velocity : list[integer]
@@ -54,6 +54,7 @@ class Racer {
 -sprite_height : integer
 -position_x : integer
 -position_y : integer
+-finished: boolean
 +__init__(position, screen)
 +update()
 +draw(render_pos)
@@ -88,7 +89,7 @@ class GameManager {
 -player : Player
 -background : Background
 -running : boolean
--game_state : integer
+-game_state : GameState
 -clock : pygame_clock
 -difficulty: string
 -game_objects : pygame_sprite_group
@@ -101,14 +102,15 @@ class GameManager {
 +get_current_time()
 +stop_time()
 +save_player_time_to_leaderboard()
-+set_game_state()
-+get_game_state()
 +get_racer_rank()
 +sort_racer_rank()
++all_racers_finsihed()
 'misschien dit een andere class maken? class gamestate of iets in die richting
 }
 
 class GameState {
+    +set_game_state()
+    +get_game_state()
     +set_settings()
     +get_settings()
     +pause_game()
@@ -128,11 +130,12 @@ class Background {
 
 GameObject <|-- Racer
 Racer <|-- Npc
-GameManager <|-- GameState
+GameManager o-- GameState
 Racer <|-- Player
 GameManager o--> "1" Player
 GameManager o--> "1" Background
 GameManager o--> "*" GameObject : game_objects
-GameObject <|-- Obstacle
-LevelManager <|-- LevelBlock
+GameObject <|-- Rock
+GameObject <|-- Finish
+LevelManager o-- LevelBlock
 @enduml
