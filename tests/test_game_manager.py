@@ -8,6 +8,7 @@ from classes.game_object import GameObject
 def setup():
     pygame.init()
     game_manager = GameManager()
+    game_manager.run()
     yield game_manager
     pygame.quit()
 

@@ -3,20 +3,22 @@ import random
 import pygame
 
 from classes.game_state import GameState
-from classes.rock import Rock
+from classes.ui import UI
 from constants import *
 from classes.player import Player
 from classes.npc_racer import Npc
 from classes.background import Background
 from classes.level_manager import LevelManager
-from classes.level_block import LevelBlock
 from classes.rock import Rock
 from classes.finish import Finish
+from classes.ui import UI
 
 class GameManager:
     def __init__(self):
 
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+        self.ui = UI(self)
 
         self.set_difficulty = Difficulty.EASY
 
@@ -38,9 +40,7 @@ class GameManager:
         self.create_race_way()
 
     def create_race_way(self):
-
         race_way = self.level_manager.generate_race_way(10, difficulty=Difficulty.EASY)
-
         for block_index, block in enumerate(race_way):
             for x in range(len(block.layout)):
                 for y in range(len(block.layout[0])):
@@ -119,6 +119,13 @@ class GameManager:
                 return False
         return True
 
+    def get_player_rank(self):
+        sorted_by_x_position_racers = sorted(self.all_racers, key=lambda x: x.rect.x, reverse=True)
+        for index, racer in enumerate(sorted_by_x_position_racers):
+            if isinstance(racer, Player):
+                return index + 1
+        return -1
+
     def show_best_time(self):
         sorted_racers = sorted(self.all_racers, key=lambda x: x.finished_time, reverse=False)
         print("Here are the results...:")
@@ -147,9 +154,7 @@ class GameManager:
             adjusted_x = sprite.rect.x - (self.player.rect.x - 100)
             self.screen.blit(sprite.image, (adjusted_x, sprite.rect.y))
 
-        if self.game_state.get_state() == 1:
-            # show the scores
-            pass
+        self.ui.render()
 
         pygame.display.flip()
 
