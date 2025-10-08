@@ -4,3 +4,8 @@ class Difficulty(Enum):
     EASY = 0
     NORMAL = 1
     HARD = 2
+
+class GameState(Enum):
+    MAIN_MENU = 0
+    GAME_PLAY = 1
+    GAME_OVER = 2

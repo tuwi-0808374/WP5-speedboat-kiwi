@@ -1,9 +1,7 @@
 import random
-
 import pygame
 
-from classes.game_state import GameState
-from classes.ui import UI
+from classes.state_manager import StateManager
 from constants import *
 from classes.player import Player
 from classes.npc_racer import Npc
@@ -12,6 +10,7 @@ from classes.level_manager import LevelManager
 from classes.rock import Rock
 from classes.finish import Finish
 from classes.ui import UI
+from classes.enums import *
 
 class GameManager:
     def __init__(self):
@@ -28,8 +27,8 @@ class GameManager:
         self.background = Background(self.screen)
         self.running = True
 
-        self.game_state = GameState()
-        self.game_state.set_state(0)
+        self.game_state = StateManager()
+        self.game_state.set_state(GameState.GAME_PLAY)
 
         self.clock = pygame.time.Clock()
 
@@ -78,7 +77,7 @@ class GameManager:
         self.player.handle_input(keys)
 
     def update(self):
-        if self.game_state.get_state() == 0:
+        if self.game_state.get_state() == GameState.GAME_PLAY:
             self.player.update()
             self.game_objects.update()
             for npc in self.npc_racers:
@@ -103,12 +102,11 @@ class GameManager:
                 for npc in collided_npcs:
                     npc.reached_finish(finished_time)
 
+            # When all racers have reached the finishline, change gamestate to GAME_OVER
             if self.all_racers_finished():
-                self.show_best_time()
+                self.game_state.set_state(GameState.GAME_OVER)
 
-                self.game_state.set_state(1)
-
-        elif self.game_state.get_state() == 1:
+        elif self.game_state.get_state() == GameState.GAME_OVER:
             pass
 
     def all_racers_finished(self):
@@ -125,12 +123,6 @@ class GameManager:
             if isinstance(racer, Player):
                 return index + 1
         return -1
-
-    def show_best_time(self):
-        sorted_racers = sorted(self.all_racers, key=lambda x: x.finished_time, reverse=False)
-        print("Here are the results...:")
-        for racer in sorted_racers:
-            print(f"racer: {racer.name} time: {racer.finished_time}")
 
     def render(self):
         pygame.font.init()
