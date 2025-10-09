@@ -108,7 +108,7 @@ class GameManager {
 'misschien dit een andere class maken? class gamestate of iets in die richting
 }
 
-class GameState {
+class StateManager {
     +set_game_state()
     +get_game_state()
     +set_settings()
@@ -130,7 +130,7 @@ class Background {
 
 GameObject <|-- Racer
 Racer <|-- Npc
-GameManager o-- GameState
+GameManager <|-- StateManager
 Racer <|-- Player
 GameManager o--> "1" Player
 GameManager o--> "1" Background
