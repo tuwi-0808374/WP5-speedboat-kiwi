@@ -8,4 +8,4 @@ class Difficulty(Enum):
 class GameState(Enum):
     MAIN_MENU = 0
     GAME_PLAY = 1
-    GAME_OVER = 2
+    PLAYER_FINISHED = 2

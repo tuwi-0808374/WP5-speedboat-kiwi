@@ -79,7 +79,7 @@ class GameManager:
         self.player.handle_input(keys)
 
     def update(self):
-        if self.game_state.get_state() == GameState.GAME_PLAY:
+        if self.game_state.get_state() == GameState.GAME_PLAY or self.game_state.get_state() == GameState.PLAYER_FINISHED:
             self.player.update()
             self.game_objects.update()
             for npc in self.npc_racers:
@@ -104,12 +104,10 @@ class GameManager:
                 for npc in collided_npcs:
                     npc.reached_finish(finished_time)
 
-            # When all racers have reached the finishline, change gamestate to GAME_OVER
-            if self.all_racers_finished():
-                self.game_state.set_state(GameState.GAME_OVER)
 
-        elif self.game_state.get_state() == GameState.GAME_OVER:
-            pass
+            if self.player.finished_time > 0:
+                self.game_state.set_state(GameState.PLAYER_FINISHED)
+
 
     def all_racers_finished(self):
         if not self.player.finished:
