@@ -32,7 +32,9 @@ class GameManager:
         self.game_state.set_state(GameState.GAME_PLAY)
         self.start_time = pygame.time.get_ticks()
         self.game_objects = pygame.sprite.Group()
+        self.game_object_list = []
         self.finish_objects = pygame.sprite.Group()
+        self.level_manager = LevelManager()
 
     def restart_race(self):
         self.setup()
@@ -54,7 +56,7 @@ class GameManager:
 
                             # giving different speed to test the finsih time
                             self.npc.max_speed = random.randint( 10, 20 )
-
+                            self.npc.set_difficulty()
                             self.npc_racers.add(self.npc)
                             self.all_racers.add(self.npc)
                     # finish line
@@ -68,6 +70,7 @@ class GameManager:
                         if block.layout[x][y] == 1:
                             rock = Rock(position, self.screen)
                             self.game_objects.add(rock)
+                            self.game_object_list.append(rock.rect)
 
     def handle_input(self):
         for event in pygame.event.get():
@@ -84,14 +87,9 @@ class GameManager:
             self.player.update()
             self.game_objects.update()
             for npc in self.npc_racers:
-                npc.brain()
+                npc.draw_vision_square(npc.rect.x, npc.rect.y)
+                npc.brain(self.screen.get_height(), self.game_object_list)
             self.npc_racers.update()
-
-
-            for sprite in self.game_objects:
-                if self.player.rect.colliderect(sprite.rect):
-                    for npc in self.npc_racers:
-                        npc.brain()
 
             # Check if any racer collides with the finish line
             for finish in self.finish_objects:
@@ -109,6 +107,8 @@ class GameManager:
             if self.player.finished_time > 0:
                 self.game_state.set_state(GameState.PLAYER_FINISHED)
 
+        elif self.game_state.get_state() == 1:
+            pass
 
     def all_racers_finished(self):
         if not self.player.finished:
@@ -139,7 +139,7 @@ class GameManager:
         for npc in self.npc_racers:
             adjusted_x = npc.rect.x - (self.player.rect.x - 100)
             text_surface = my_font.render(f"{npc.name}", False, (0, 0, 0))
-            npc.draw_vision_square(adjusted_x)
+            npc.draw_vision_square(adjusted_x, npc.rect.y)
             self.screen.blit(npc.image, (adjusted_x, npc.rect.y))
             self.screen.blit(text_surface, (adjusted_x, npc.rect.y))
 
