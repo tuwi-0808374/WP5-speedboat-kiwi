@@ -32,15 +32,14 @@ class Racer(pygame.sprite.Sprite):
     def initial_render(self):
         sprite_loader = Sprite_loader()
         sprite_sheet_image = pygame.image.load('assets/sprites/Boat idle.png')
-        self.idle_sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (0, 0), 1.6129))
-        self.idle_sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (-64, 0), 1.6129))
+        self.idle_sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (0, 0), 1.6129,(0, 255, 255)))
+        self.idle_sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (-64, 0), 1.6129,(0, 255, 255)))
 
         sprite_sheet_image = pygame.image.load('assets/sprites/Boat moving.png')
-        self.sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (-64, 0), 1.6129))
-        self.sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (-128, 0), 1.6129))
-        self.sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (0, -64), 1.6129))
-        self.sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (-64, -64), 1.6129))
-        current_time = pygame.time.get_ticks()
+        self.sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (-64, 0), 1.6129,(0, 255, 0)))
+        self.sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (-128, 0), 1.6129,(0, 255, 0)))
+        self.sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (0, -64), 1.6129,(0, 255, 0)))
+        self.sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (-64, -64), 1.6129,(0, 255, 0)))
 
     def move_right(self):
         if self.velocity[0] < self.max_speed and (self.velocity[0] + self.acceleration) < self.max_speed:
@@ -89,7 +88,6 @@ class Racer(pygame.sprite.Sprite):
             if self.movement_frame_index >= len(self.sprite_frames):
                 self.movement_frame_index = 0
             self.screen.blit(self.sprite_frames[self.movement_frame_index].convert_alpha(), render_pos)
-            print(self.sprite_frames, self.idle_frame_index, self.movement_frame_index)
 
 
 
