@@ -1,9 +1,15 @@
+import os
+
 import pygame
 
 class Background:
     def __init__(self, screen):
         self.screen = screen
-        self.sprite = pygame.image.load('assets/sprites/water-7434530_640.png').convert_alpha()
+        image_path = "assets/sprites/water-7434530_640.png"
+        if os.path.exists(image_path):
+            self.sprite = pygame.image.load(image_path).convert_alpha()
+        else:
+            print(f"File {image_path} not found")
         self.sprite_width = 640
 
     def draw(self, player_x):
