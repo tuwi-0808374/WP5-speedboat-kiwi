@@ -14,30 +14,28 @@ from classes.enums import *
 
 class GameManager:
     def __init__(self):
-
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-
         self.ui = UI(self)
-
         self.set_difficulty = Difficulty.EASY
+        self.running = True
+        self.game_state = StateManager()
+        self.setup()
+        self.background = Background(self.screen)
+        self.clock = pygame.time.Clock()
+        self.start_time = pygame.time.get_ticks()
+        self.level_manager = LevelManager()
+        self.create_race_way()
 
+    def setup(self):
         self.npc_racers = pygame.sprite.Group()
         self.all_racers = pygame.sprite.Group()
-
-        self.background = Background(self.screen)
-        self.running = True
-
-        self.game_state = StateManager()
         self.game_state.set_state(GameState.GAME_PLAY)
-
-        self.clock = pygame.time.Clock()
-
         self.start_time = pygame.time.get_ticks()
-
         self.game_objects = pygame.sprite.Group()
         self.finish_objects = pygame.sprite.Group()
-        self.level_manager = LevelManager()
 
+    def restart_race(self):
+        self.setup()
         self.create_race_way()
 
     def create_race_way(self):
@@ -75,6 +73,9 @@ class GameManager:
         for event in pygame.event.get():
             if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
                 self.running = False
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_r:
+                    self.restart_race()
         keys = pygame.key.get_pressed()
         self.player.handle_input(keys)
 
