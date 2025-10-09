@@ -16,7 +16,7 @@ class GameManager:
     def __init__(self):
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
         self.ui = UI(self)
-        self.set_difficulty = Difficulty.EASY
+        self.set_difficulty = Difficulty.HARD
         self.running = True
         self.game_state = StateManager()
         self.setup()
@@ -36,12 +36,13 @@ class GameManager:
         self.finish_objects = pygame.sprite.Group()
         self.level_manager = LevelManager()
 
+
     def restart_race(self):
         self.setup()
         self.create_race_way()
 
     def create_race_way(self):
-        race_way = self.level_manager.generate_race_way(10, difficulty=Difficulty.EASY)
+        race_way = self.level_manager.generate_race_way(10, difficulty=self.set_difficulty)
         for block_index, block in enumerate(race_way):
             for x in range(len(block.layout)):
                 for y in range(len(block.layout[0])):
@@ -53,7 +54,6 @@ class GameManager:
                             self.all_racers.add(self.player)
                         if block.layout[x][y] > 1:
                             self.npc = Npc(position, self.screen, f'npc{block.layout[x][y]}', self.set_difficulty)
-
                             # giving different speed to test the finsih time
                             self.npc.max_speed = random.randint( 10, 20 )
                             self.npc.set_difficulty()
@@ -127,21 +127,17 @@ class GameManager:
 
     def render(self):
         pygame.font.init()
-        my_font = pygame.font.SysFont("Arial",30)
         self.screen.fill((0, 128, 255))
         render_pos = (self.player.rect.x, self.player.rect.y)
         self.background.draw(self.player.rect.x)
         offset_x = 100
-
         adjusted_x = self.player.rect.x - (render_pos[0] - offset_x)
-        self.screen.blit(self.player.image, (adjusted_x, self.player.rect.y))
+        self.player.draw((adjusted_x, self.player.rect.y))
 
         for npc in self.npc_racers:
             adjusted_x = npc.rect.x - (self.player.rect.x - 100)
-            text_surface = my_font.render(f"{npc.name}", False, (0, 0, 0))
+            npc.draw((adjusted_x, npc.rect.y))
             npc.draw_vision_square(adjusted_x, npc.rect.y)
-            self.screen.blit(npc.image, (adjusted_x, npc.rect.y))
-            self.screen.blit(text_surface, (adjusted_x, npc.rect.y))
 
         for sprite in self.game_objects:
             adjusted_x = sprite.rect.x - (self.player.rect.x - 100)
