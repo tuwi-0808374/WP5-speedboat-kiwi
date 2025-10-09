@@ -32,6 +32,8 @@ class GameManager:
 
         self.clock = pygame.time.Clock()
 
+        self.start_time = pygame.time.get_ticks()
+
         self.game_objects = pygame.sprite.Group()
         self.finish_objects = pygame.sprite.Group()
         self.level_manager = LevelManager()
@@ -92,7 +94,7 @@ class GameManager:
 
             # Check if any racer collides with the finish line
             for finish in self.finish_objects:
-                finished_time = pygame.time.get_ticks()
+                finished_time =(pygame.time.get_ticks()-self.start_time)/1000
                 # Player
                 if finish.rect.colliderect(self.player.rect):
                     self.player.reached_finish(finished_time)
