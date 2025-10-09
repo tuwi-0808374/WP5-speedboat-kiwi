@@ -87,7 +87,7 @@ class GameManager:
 
                 npc.draw_vision_square(npc.rect.x, npc.rect.y)
 
-                npc.brain(self.game_object_list)
+                npc.brain(self.screen.get_height(),self.game_object_list)
             self.npc_racers.update()
 
 
