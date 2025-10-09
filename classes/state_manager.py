@@ -1,13 +1,11 @@
+from classes.enums import GameState
 
-
-
-
-class GameState:
+class StateManager:
     def __init__(self):
-        self.game_state = 0
+        self.game_state = GameState.MAIN_MENU
         pass
 
-    def set_state(self, game_state):
+    def set_state(self, game_state: GameState):
         self.game_state = game_state
         pass
 

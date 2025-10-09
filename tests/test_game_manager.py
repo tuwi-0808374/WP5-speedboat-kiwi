@@ -1,10 +1,8 @@
 import pytest
 import pygame
 from classes.game_manager import GameManager
-from classes.player import Player
-from classes.npc_racer import Npc
 from classes.finish import Finish
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT, TILE_SIZE, Difficulty
+from classes.game_object import GameObject
 
 @pytest.fixture
 def setup():
@@ -16,4 +14,18 @@ def setup():
 def test_finish_line(setup):
     for sprite in setup.finish_objects:
         assert isinstance(sprite, Finish), "Manager has finish line"
+
+def test_game_objects(setup):
+    for sprite in setup.game_objects:
+        assert isinstance(sprite, GameObject), "The game has game objects"
+
+def test_game_has_racers(setup):
+    assert len(setup.npc_racers) > 0, "Game has npc racers"
+    assert len(setup.all_racers) > 0, "Game has all racers"
+
+def test_racers_finished(setup):
+    setup.player.finished = True
+    for npc in setup.npc_racers:
+        npc.finished = True
+    assert setup.all_racers_finished(), "All racers has finished"
 
