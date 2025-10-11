@@ -16,9 +16,10 @@ class GameObject(pygame.sprite.Sprite):
         self.target = target
 
     def game_object_collision(self):
-        if self.rect.colliderect(self.target):
+        if self.rect.colliderect(self.target.rect):
             print("Game Object Collision")
-        return True
+            return True
+        return False
 
     def update(self):
         pass

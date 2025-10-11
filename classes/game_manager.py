@@ -61,13 +61,13 @@ class GameManager:
                     # finish line
                     elif block_index == len(race_way) - 1:
                         if block.layout[x][y] == 10:
-                            finish = Finish(position, self.screen)
+                            finish = Finish(position, self.screen, self.player)
                             self.finish_objects.add(finish)
                             self.game_objects.add(finish)
                     # middle part raceway
                     else:
                         if block.layout[x][y] == 1:
-                            rock = Rock(position, self.screen)
+                            rock = Rock(position, self.screen, self.player)
                             self.game_objects.add(rock)
 
     def handle_input(self):
@@ -90,6 +90,9 @@ class GameManager:
                 if self.player.rect.colliderect(sprite.rect):
                     for npc in self.npc_racers:
                         npc.brain()
+
+            for game_object in self.game_objects:
+                game_object.game_object_collision()
 
             # Check if any racer collides with the finish line
             for finish in self.finish_objects:
