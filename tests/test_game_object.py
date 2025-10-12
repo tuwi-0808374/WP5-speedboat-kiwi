@@ -12,10 +12,19 @@ def game_object():
     yield gameobject
     pygame.quit()
 
+@pytest.fixture
+def game_object_collision():
+    pygame.init()
+    screen = pygame.display.set_mode((100, 100))
+    player = Player((0, 0), screen)
+    gameobject = GameObject((100,100),screen,player)
+    yield gameobject
+    pygame.quit()
+
 def test_check_collision(game_object):
     game_response = game_object.game_object_collision()
     assert game_response == True, 'dan is het correct'
 
-def test_check_no_collision(game_object):
-    game_response = game_object.game_object_collision()
+def test_check_no_collision(game_object_collision):
+    game_response = game_object_collision.game_object_collision()
     assert game_response == False, 'dan is het correct'
