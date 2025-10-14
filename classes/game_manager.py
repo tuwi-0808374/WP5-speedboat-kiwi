@@ -88,19 +88,9 @@ class GameManager:
         # GAMEPLAY STATE
         if self.game_state.get_state() == GameState.GAME_PLAY or self.game_state.get_state() == GameState.PLAYER_FINISHED:
             self.player.update()
-
-            if self.player.velocity[0] > 0:
-                particle_y = self.player.rect.y + self.player.sprite_height / 2
-                particle_x = self.player.rect.x
-                self.particle_system.add_particle(particle_x, particle_y, 10)
-
+            self.update_particle_system()
             self.game_objects.update()
             for npc in self.npc_racers:
-                if self.npc.velocity[0] > 0:
-                    particle_y = npc.rect.y + npc.sprite_height / 2
-                    particle_x = npc.rect.x
-                    self.particle_system.add_particle(particle_x, particle_y, 10)
-
                 npc.draw_vision_square(npc.rect.x, npc.rect.y)
                 npc.brain(self.screen.get_height(), self.game_object_list)
             self.npc_racers.update()
@@ -143,6 +133,13 @@ class GameManager:
             if isinstance(racer, Player):
                 return index + 1
         return -1
+
+    def update_particle_system(self):
+        for racer in self.all_racers:
+            if racer.velocity[0] > 0:
+                particle_y = racer.rect.y + racer.sprite_height / 2
+                particle_x = racer.rect.x
+                self.particle_system.add_particle(particle_x, particle_y, racer.velocity[0] // 2)
 
     def render(self):
         pygame.font.init()
