@@ -19,9 +19,33 @@ class LevelManager:
         race_way = []
         pool = []
         race_way.append(self.get_start_block())
-        for level_block in self.level_blocks:
-            if level_block.difficulty == difficulty:
-                pool.append(level_block)
+        if difficulty == Difficulty.EASY:
+            for level_block in self.level_blocks:
+
+                if level_block.difficulty == difficulty:
+                    pool.append(level_block)
+
+        elif difficulty == Difficulty.NORMAL:
+            for level_block in self.level_blocks:
+
+                if level_block.difficulty == Difficulty.EASY:
+
+                    if random.randint(1,10) < 3:
+                        pool.append(level_block)
+                if level_block.difficulty == difficulty:
+                    pool.append(level_block)
+
+        elif difficulty == Difficulty.HARD:
+            for level_block in self.level_blocks:
+                if level_block.difficulty == Difficulty.EASY:
+                    if random.randint(1,10) < 2:
+                        pool.append(level_block)
+                if level_block.difficulty == Difficulty.NORMAL:
+                    if random.randint(1,10) < 4:
+                        pool.append(level_block)
+                if level_block.difficulty == difficulty:
+                    pool.append(level_block)
+
         for i in range(length):
             race_way.append(random.choice(pool))
         race_way.append(self.get_finish_block())

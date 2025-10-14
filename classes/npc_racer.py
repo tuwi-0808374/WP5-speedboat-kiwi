@@ -15,6 +15,7 @@ class Npc(Racer):
         self.middle_vision_square = pygame.Rect
         self.bottom_vision_square = pygame.Rect
         self.in_the_way = False
+
     def set_difficulty(self):
         if self.difficulty == Difficulty.EASY:
             self.hit_chance = 80
