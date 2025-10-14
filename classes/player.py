@@ -21,8 +21,7 @@ class Player(Racer):
             self.move_down()
 
         if not keys[pygame.K_UP] and not keys[pygame.K_w] and not keys[pygame.K_DOWN] and not keys[pygame.K_s]:
-
             if self.velocity[1] < 0:
-                self.velocity[1] = max(self.velocity[1] - self.acceleration*2, 0)
+                self.velocity[1] = min(self.velocity[1] + self.acceleration*3, 0)
             elif self.velocity[1] > 0:
-                self.velocity[1] = max(self.velocity[1] - self.acceleration*2, 0)
+                self.velocity[1] = max(self.velocity[1] - self.acceleration*3, 0)

@@ -12,7 +12,7 @@ class Racer(pygame.sprite.Sprite):
         self.rect.topleft = position
         self.screen = screen
         self.velocity = [0, 0]
-        self.max_speed = 20
+        self.max_speed = 10
         self.max_vertical_speed = 10
         self.acceleration = 0.2
         self.vertical_acceleration = 0.8
@@ -59,7 +59,6 @@ class Racer(pygame.sprite.Sprite):
 
 
     def move_up(self):
-        if self.velocity[1] > 0: self.velocity[1] = 0
         if self.velocity[1] > -self.max_vertical_speed and (self.velocity[1] - self.vertical_acceleration) > -self.max_vertical_speed:
             self.velocity[1] -= self.vertical_acceleration
         elif self.velocity[1] != -self.max_vertical_speed:
@@ -68,8 +67,6 @@ class Racer(pygame.sprite.Sprite):
 
 
     def move_down(self):
-        if self.velocity[1] < 0: self.velocity[1] = 0
-
         if self.velocity[1] < self.max_vertical_speed and (self.velocity[1] + self.vertical_acceleration) < self.max_vertical_speed:
             self.velocity[1] += self.vertical_acceleration
         elif self.velocity[1] != self.max_vertical_speed:

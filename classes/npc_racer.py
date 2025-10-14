@@ -18,7 +18,6 @@ class Npc(Racer):
         self.bottom_vision_square = pygame.Rect
         self.previous_movement_timer = pygame.time.get_ticks()
         self.in_the_way = False
-        self.vertical_acceleration = 5
 
     def set_difficulty(self):
         if self.difficulty == Difficulty.EASY:
@@ -41,12 +40,10 @@ class Npc(Racer):
     def brain(self,screen ,game_object_list):
         # https://www.reddit.com/r/pygame/comments/144ihia/asynchronous_event_handling_example/
 
-        # if self.name == "npc2":
         self.move_right()
         current_time = pygame.time.get_ticks()
         if current_time- self.previous_movement_timer >= 20:
             if random.randrange((self.hit_chance * 30)) < self.hit_chance:
-                print(self.name, "choice")
                 random.choice((self.move_up, self.move_down))()
             # if self.name == "npc2": print("current", current_time)
             if self.middle_vision_square.collidelist(game_object_list) >= 0:
