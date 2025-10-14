@@ -55,7 +55,7 @@ class GameManager:
                         if block.layout[x][y] > 1:
                             self.npc = Npc(position, self.screen, f'npc{block.layout[x][y]}', self.set_difficulty)
                             # giving different speed to test the finsih time
-                            self.npc.max_speed = random.randint( 10, 20 )
+
                             self.npc.set_difficulty()
                             self.npc_racers.add(self.npc)
                             self.all_racers.add(self.npc)

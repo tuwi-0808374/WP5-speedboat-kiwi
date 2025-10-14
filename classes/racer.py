@@ -13,8 +13,9 @@ class Racer(pygame.sprite.Sprite):
         self.screen = screen
         self.velocity = [0, 0]
         self.max_speed = 20
+        self.max_vertical_speed = 10
         self.acceleration = 0.2
-        self.vertical_acceleration = 1
+        self.vertical_acceleration = 0.8
         self.name = "Racer"
         self.sprite_width = 100
         self.sprite_height = 50
@@ -56,16 +57,24 @@ class Racer(pygame.sprite.Sprite):
             self.velocity[0] += max_acceleration
 
 
-    def move_up(self):
 
-        self.velocity[1] = 10
-        self.rect.y -= self.velocity[1]
+    def move_up(self):
+        if self.velocity[1] > 0: self.velocity[1] = 0
+        if self.velocity[1] > -self.max_vertical_speed and (self.velocity[1] - self.vertical_acceleration) > -self.max_vertical_speed:
+            self.velocity[1] -= self.vertical_acceleration
+        elif self.velocity[1] != -self.max_vertical_speed:
+            max_acceleration = -self.max_vertical_speed - self.velocity[1]
+            self.velocity[1] -= max_acceleration
 
 
     def move_down(self):
+        if self.velocity[1] < 0: self.velocity[1] = 0
 
-        self.velocity[1] = -10
-        self.rect.y -= self.velocity[1]
+        if self.velocity[1] < self.max_vertical_speed and (self.velocity[1] + self.vertical_acceleration) < self.max_vertical_speed:
+            self.velocity[1] += self.vertical_acceleration
+        elif self.velocity[1] != self.max_vertical_speed:
+            max_acceleration = -self.max_vertical_speed + self.velocity[1]
+            self.velocity[1] -= max_acceleration
 
     # if a racer htis an object there forward velocity gets halved
     def collision_response(self):
@@ -75,10 +84,11 @@ class Racer(pygame.sprite.Sprite):
 
     def update(self):
         self.rect.x += self.velocity[0]
-        self.rect.y = max(0, min(self.rect.y, constants.SCREEN_HEIGHT - 30))
+        self.rect.y += self.velocity[1]
+        self.rect.y = max(0, min(self.rect.y, constants.SCREEN_HEIGHT - 50))
         self.draw((self.rect.x, self.rect.y))
 
-
+    # sprite
     def draw(self, render_pos):
         if self.velocity[0]==0:
             current_time = pygame.time.get_ticks()
