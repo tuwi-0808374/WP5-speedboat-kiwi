@@ -26,7 +26,7 @@ class GameManager:
         self.start_time = pygame.time.get_ticks()
         self.level_manager = LevelManager()
         self.create_race_way()
-        self.particle_system = ParticleSystem()
+        self.particle_system = ParticleSystem(self)
 
     def setup(self):
         self.npc_racers = pygame.sprite.Group()
@@ -88,7 +88,7 @@ class GameManager:
         # GAMEPLAY STATE
         if self.game_state.get_state() == GameState.GAME_PLAY or self.game_state.get_state() == GameState.PLAYER_FINISHED:
             self.player.update()
-            self.update_particle_system()
+            self.particle_system.update()
             self.game_objects.update()
             for npc in self.npc_racers:
                 npc.draw_vision_square(npc.rect.x, npc.rect.y)
@@ -133,13 +133,6 @@ class GameManager:
             if isinstance(racer, Player):
                 return index + 1
         return -1
-
-    def update_particle_system(self):
-        for racer in self.all_racers:
-            if racer.velocity[0] > 0:
-                particle_y = racer.rect.y + racer.sprite_height / 2
-                particle_x = racer.rect.x
-                self.particle_system.add_particle(particle_x, particle_y, racer.velocity[0] // 2)
 
     def render(self):
         pygame.font.init()
