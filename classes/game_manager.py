@@ -1,6 +1,7 @@
 import random
 import pygame
 
+from classes.particle_system import ParticleSystem
 from classes.state_manager import StateManager
 from constants import *
 from classes.player import Player
@@ -25,6 +26,7 @@ class GameManager:
         self.start_time = pygame.time.get_ticks()
         self.level_manager = LevelManager()
         self.create_race_way()
+        self.particle_system = ParticleSystem()
 
     def setup(self):
         self.npc_racers = pygame.sprite.Group()
@@ -83,10 +85,22 @@ class GameManager:
         self.player.handle_input(keys)
 
     def update(self):
+        # GAMEPLAY STATE
         if self.game_state.get_state() == GameState.GAME_PLAY or self.game_state.get_state() == GameState.PLAYER_FINISHED:
             self.player.update()
+
+            if self.player.velocity[0] > 0:
+                particle_y = self.player.rect.y + self.player.sprite_height / 2
+                particle_x = self.player.rect.x
+                self.particle_system.add_particle(particle_x, particle_y, 10)
+
             self.game_objects.update()
             for npc in self.npc_racers:
+                if self.npc.velocity[0] > 0:
+                    particle_y = npc.rect.y + npc.sprite_height / 2
+                    particle_x = npc.rect.x
+                    self.particle_system.add_particle(particle_x, particle_y, 10)
+
                 npc.draw_vision_square(npc.rect.x, npc.rect.y)
                 npc.brain(self.screen.get_height(), self.game_object_list)
             self.npc_racers.update()
@@ -104,10 +118,15 @@ class GameManager:
                     npc.reached_finish(finished_time)
 
 
+            self.particle_system.update()
+
+
             if self.player.finished_time > 0:
                 self.game_state.set_state(GameState.PLAYER_FINISHED)
 
-        elif self.game_state.get_state() == 1:
+        # MAIN MENU STATE
+        elif self.game_state.get_state() == GameState.MAIN_MENU:
+            # hier de logica voor de main menu
             pass
 
     def all_racers_finished(self):
@@ -130,6 +149,9 @@ class GameManager:
         self.screen.fill((0, 128, 255))
         render_pos = (self.player.rect.x, self.player.rect.y)
         self.background.draw(self.player.rect.x)
+
+        self.particle_system.draw(self.screen, self.player.rect.x - 100)
+
         offset_x = 100
         adjusted_x = self.player.rect.x - (render_pos[0] - offset_x)
         self.player.draw((adjusted_x, self.player.rect.y))
