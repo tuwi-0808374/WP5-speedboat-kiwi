@@ -1,3 +1,5 @@
+import os
+
 import pygame
 import constants
 from classes.sprite import Sprite_loader
@@ -32,11 +34,15 @@ class Racer(pygame.sprite.Sprite):
     def initial_render(self):
         sprite_loader = Sprite_loader()
         random_color_tuple = (random.randint(0, 255), random.randint(0, 255), random.randint(0, 255))
-        sprite_sheet_image = pygame.image.load('assets/sprites/Boat idle.png')
+        source_file_dir = os.path.dirname(os.path.abspath(__file__))
+        # sprite_sheet_image = pygame.image.load('assets/sprites/Boat idle.png')
+        sprite_sheet_image = pygame.image.load(os.path.join(source_file_dir, '../assets/sprites/Boat idle.png'))
         self.idle_sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (0, 0), 1.6129,random_color_tuple))
         self.idle_sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (-64, 0), 1.6129,random_color_tuple))
 
-        sprite_sheet_image = pygame.image.load('assets/sprites/Boat moving.png')
+        source_file_dir = os.path.dirname(os.path.abspath(__file__))
+        # sprite_sheet_image = pygame.image.load('assets/sprites/Boat moving.png')
+        sprite_sheet_image = pygame.image.load(os.path.join(source_file_dir, '../assets/sprites/Boat moving.png'))
         self.sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (-64, 0), 1.6129, random_color_tuple))
         self.sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (-128, 0), 1.6129,random_color_tuple))
         self.sprite_frames.append(sprite_loader.get_sprite_frame(sprite_sheet_image, (30, 62), (0, -64), 1.6129,random_color_tuple))
