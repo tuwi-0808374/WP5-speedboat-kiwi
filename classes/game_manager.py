@@ -68,7 +68,8 @@ class GameManager:
                     # middle part raceway
                     else:
                         if block.layout[x][y] == 1:
-                            rock = Rock(position, self.screen, self.player)
+                            target = [self.player] + list(self.npc_racers)
+                            rock = Rock(position, self.screen, target)
                             self.game_objects.add(rock)
                             self.game_object_list.append(rock.rect)
 

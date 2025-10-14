@@ -1,6 +1,5 @@
 import pygame
 import constants
-from classes.player import Player
 
 class GameObject(pygame.sprite.Sprite):
     def __init__(self, position, screen, target):

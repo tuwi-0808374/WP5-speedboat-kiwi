@@ -9,5 +9,13 @@ class Rock(GameObject):
         self.image.fill((123, 255, 123))
 
     def update(self):
-        if self.game_object_collision():
-            self.target.collision_response()
+        for target in self.target:
+            if self.rect.colliderect(target.rect):
+                print(f"{self.name} collided with {target.name}")
+                target.collision_response()
+
+
+
+
+        # if self.game_object_collision():
+        #     self.target.collision_response()
