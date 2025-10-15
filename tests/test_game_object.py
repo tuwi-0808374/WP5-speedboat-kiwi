@@ -22,9 +22,11 @@ def game_object_collision():
     pygame.quit()
 
 def test_check_collision(game_object):
+    """check if there is a collision"""
     game_response = game_object.game_object_collision()
-    assert game_response == True, 'dan is het correct'
+    assert game_response == True, 'The game knows that there is a collision'
 
 def test_check_no_collision(game_object_collision):
+    """check if there are no false collision responses"""
     game_response = game_object_collision.game_object_collision()
-    assert game_response == False, 'dan is het correct'
+    assert game_response == False, 'The game knows that there are no false collision responses'
