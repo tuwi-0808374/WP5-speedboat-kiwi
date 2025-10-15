@@ -153,7 +153,8 @@ class GameManager:
 
         for sprite in self.game_objects:
             adjusted_x = sprite.rect.x - (self.player.rect.x - 100)
-            self.screen.blit(sprite.image, (adjusted_x, sprite.rect.y))
+            # self.screen.blit(sprite.image, (adjusted_x, sprite.rect.y))
+            sprite.draw(self.screen, (adjusted_x, sprite.rect.y))
 
         self.ui.render()
 
