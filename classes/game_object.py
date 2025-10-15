@@ -1,3 +1,5 @@
+import os
+
 import pygame
 import constants
 
@@ -23,5 +25,5 @@ class GameObject(pygame.sprite.Sprite):
     def update(self):
         pass
 
-    def draw(self, render_pos):
+    def draw(self, screen, render_pos):
         pass
