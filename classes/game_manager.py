@@ -64,13 +64,14 @@ class GameManager:
                     # finish line
                     elif block_index == len(race_way) - 1:
                         if block.layout[x][y] == 10:
-                            finish = Finish(position, self.screen)
+                            finish = Finish(position, self.screen, self.player)
                             self.finish_objects.add(finish)
                             self.game_objects.add(finish)
                     # middle part raceway
                     else:
                         if block.layout[x][y] == 1:
-                            rock = Rock(position, self.screen)
+                            target = [self.player] + list(self.npc_racers)
+                            rock = Rock(position, self.screen, target)
                             self.game_objects.add(rock)
                             self.game_object_list.append(rock.rect)
 
@@ -153,7 +154,7 @@ class GameManager:
 
         for sprite in self.game_objects:
             adjusted_x = sprite.rect.x - (self.player.rect.x - 100)
-            self.screen.blit(sprite.image, (adjusted_x, sprite.rect.y))
+            sprite.draw(self.screen, (adjusted_x, sprite.rect.y))
 
         self.ui.render()
 
