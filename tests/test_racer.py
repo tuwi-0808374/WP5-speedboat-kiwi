@@ -28,18 +28,18 @@ def test_move_right_max_speed(racer):
 
 
 def test_move_up(racer):
-    # this condition means the racer is moving down
-    racer.velocity = [0, -800]
+    # this condition means the racer is moving up
+    racer.velocity = [0, 0]
     for x in range(3):
         racer.move_up()
-    assert racer.velocity[1] > 0 , "racer velocity to go up"
+    assert racer.velocity[1] < 0 , "racers velocity should be less then 0"
 
 def test_move_down(racer):
-    # this condition means the racer is moving up
-    racer.velocity = [0, 800]
+    # this condition means the racer is moving down
+    racer.velocity = [0, 0]
     for x in range(3):
         racer.move_down()
-        assert racer.velocity[1] < 0, "racer velocity to go down"
+        assert racer.velocity[1] > 0, "racers velocity should be greater than 0"
 
 def test_collision_response(racer):
     racer.velocity[0] = 18
