@@ -93,7 +93,7 @@ class GameManager:
             self.game_objects.update()
             for npc in self.npc_racers:
                 npc.draw_vision_square(npc.rect.x, npc.rect.y)
-                npc.brain(self.screen.get_height(), self.game_object_list)
+                npc.brain(self.game_object_list)
             self.npc_racers.update()
 
             # Check if any racer collides with the finish line

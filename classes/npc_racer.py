@@ -11,9 +11,7 @@ class Npc(Racer):
         self.difficulty = difficulty
         self.path = []
         self.screen_height = screen.get_height()
-        self.previous_movement_timer = pygame.time.get_ticks()
-        self.in_the_way = False
-        self.ray_points = int(screen.get_height() / 50)
+        self.ray_points = int(self.screen_height / 50)
         self.vision_square = pygame.Rect
         self.vision_square_list = []
         self.current_target = [self.rect.x, self.rect.y]
@@ -46,7 +44,7 @@ class Npc(Racer):
         return possible_path
 
 
-    def brain(self, screen ,game_object_list):
+    def brain(self,game_object_list):
         # npcs will always move right
         self.move_right()
         # uses "hit_chance" to decide to randomly move up or down
@@ -79,7 +77,7 @@ class Npc(Racer):
             # to make npc reaction feel faster
             self.velocity[1] = 0
 
-
+    # moet nog implementer
     def randomised_hit_chance(self):
         if random.randrange(100) < self.hit_chance:
             return True
