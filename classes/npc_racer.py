@@ -47,6 +47,7 @@ class Npc(Racer):
         # https://www.reddit.com/r/pygame/comments/144ihia/asynchronous_event_handling_example/
         self.move_right()
         if random.randrange((self.hit_chance * 30)) < self.hit_chance:
+            self.velocity[1]=0
             random.choice((self.move_up, self.move_down))()
 
         if self.vision_square.collidelist(game_object_list) >=0:
