@@ -1,6 +1,5 @@
 import os
 from classes.game_object import GameObject
-from classes.player import Player
 import pygame
 
 class Rock(GameObject):
@@ -19,11 +18,4 @@ class Rock(GameObject):
     def update(self):
         for target in self.target:
             if self.rect.colliderect(target.rect):
-                print(f"{self.name} collided with {target.name}")
                 target.collision_response()
-
-
-
-
-        # if self.game_object_collision():
-        #     self.target.collision_response()

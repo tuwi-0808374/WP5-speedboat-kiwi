@@ -26,17 +26,20 @@ class Npc(Racer):
         elif self.difficulty == Difficulty.HARD:
             self.hit_chance = 5
 
+    # draws square that detects if a rock is infront of the boat
     def draw_vision_square(self, x, y):
         self.vision_square = pygame.Rect((int(x)+250, int(y)), (50, 50))
         pygame.draw.rect(self.screen, (255, 0, 0), self.vision_square)
 
-    def draw_vision_squares(self,vision_x,game_object_list):
-
+    #creates row of vision squares across y-axis that give back if a possible path
+    def draw_row_vision_squares(self,vision_x,game_object_list):
         vision_square_list = []
+        # creates for every 50 pixels down a vision square
         for i in range(self.ray_points):
             vision_square_list.append(pygame.Rect((int(vision_x), int(self.screen_height/self.ray_points*  i)), (50,50)))
-        # for testing show hitbox
+
         possible_path = []
+        # checks the entire row and then gives back a possible path with coordinates
         for s in vision_square_list:
             if s.collidelist(game_object_list) < 0:
                 possible_path.append(s)
@@ -44,32 +47,36 @@ class Npc(Racer):
 
 
     def brain(self, screen ,game_object_list):
-        # https://www.reddit.com/r/pygame/comments/144ihia/asynchronous_event_handling_example/
+        # npcs will always move right
         self.move_right()
+        # uses "hit_chance" to decide to randomly move up or down
         if random.randrange((self.hit_chance * 30)) < self.hit_chance:
             self.velocity[1]=0
             random.choice((self.move_up, self.move_down))()
-
+        # checks if the main vision square hits a rock then draws a row
         if self.vision_square.collidelist(game_object_list) >=0:
-            possible_path = self.draw_vision_squares(self.vision_square.x, game_object_list)
+            possible_path = self.draw_row_vision_squares(self.vision_square.x, game_object_list)
             self.move_according_current_position(possible_path)
-
-
 
     def move_according_current_position(self,vision_list):
         path = []
-        for check in vision_list:
-            path.append([check[0],check[1],abs(self.rect.y -check[1])])
+        # checks the row of vision cubes and sorts by closest to the boat
+        for c in vision_list:
+            path.append([c[0],c[1],abs(self.rect.y -c[1])])
             path.sort(key=lambda x: x[2])
         self.current_target =  [path[0][0],path[0][1]]
+        # checks if the boat is above or below the safest path
         if self.current_target[1] != self.rect.y:
+            # checks if the boat is below the path and if the boat is moving down
             if self.current_target[1] < self.rect.y:
-                if self.velocity[1] > 0: self.velocity[1] = 0
+                # if self.velocity[1] > 0: self.velocity[1] = 0
                 self.move_up()
             elif self.current_target[1] > self.rect.y:
-                if self.velocity[1] < 0: self.velocity[1] = 0
+                # if self.velocity[1] < 0: self.velocity[1] = 0
                 self.move_down()
         else:
+            # makes boat float forward by removing any remaining vertical velocity
+            # to make npc reaction feel faster
             self.velocity[1] = 0
 
 
