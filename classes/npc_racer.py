@@ -27,7 +27,7 @@ class Npc(Racer):
     # draws square that detects if a rock is infront of the boat
     def draw_vision_square(self, x, y):
         self.vision_square = pygame.Rect((int(x)+250, int(y)), (50, 50))
-        pygame.draw.rect(self.screen, (255, 0, 0), self.vision_square)
+        # pygame.draw.rect(self.screen, (255, 0, 0), self.vision_square)
 
     #creates row of vision squares across y-axis that give back if a possible path
     def draw_row_vision_squares(self,vision_x,game_object_list):
