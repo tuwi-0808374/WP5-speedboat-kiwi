@@ -1,15 +1,17 @@
 from classes.game_object import GameObject
 from classes.player import Player
+from classes.rock import Rock
 import pygame
 import pytest
+
 
 @pytest.fixture
 def game_object():
     pygame.init()
     screen = pygame.display.set_mode((100, 100))
     player = Player((0, 0), screen)
-    gameobject = GameObject((0,0),screen,player)
-    yield gameobject
+    rock = Rock((0,0),screen,player)
+    yield rock
     pygame.quit()
 
 @pytest.fixture
@@ -17,8 +19,8 @@ def game_object_collision():
     pygame.init()
     screen = pygame.display.set_mode((100, 100))
     player = Player((0, 0), screen)
-    gameobject = GameObject((100,100),screen,player)
-    yield gameobject
+    rock = Rock((100,100),screen,player)
+    yield rock
     pygame.quit()
 
 def test_check_collision(game_object):

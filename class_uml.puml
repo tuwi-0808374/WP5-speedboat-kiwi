@@ -1,49 +1,55 @@
--@startuml
+@startuml
 left to right direction
 
-class Ui {
-'communiceerd met de game manager
-+display_leaderboard()
-'miscchien grappig om de player speed rechts onder in het scherm te tonen of zo
-+get_player_speed()
-+display_player_speed()
+class UI {
+  'communiceerd met de game manager
+  -game_manager : GameManager
+  -my_font : pygame.font.Font
+  +__init__(game_manager)
+  +render()
+  +show_current_time()
+  +render_rank()
+  +show_best_time()
 }
 
-class LevelBlock{
- -layout: 2d_array
- -difficulty: string
+class LevelBlock {
+  -layout : 2d_array
+  -difficulty : Difficulty
+  +__init__(layout, difficulty)
 }
 
 class LevelManager {
-'ligt aan wat voor difficulty er is gekozen
--level_blocks
-+load_level_data()
-+generate_race_way()
-+add_finish_block()
-+add_start_block()
+  'ligt aan wat voor difficulty er is gekozen
+  -level_blocks : List[LevelBlock]
+  +__init__()
+  +load_level_data()
+  +generate_race_way(length: int, difficulty: Difficulty)
+  +get_finish_block()
+  +get_start_block()
 }
 
-class GameObject {
--id : integer
--name : string
--color : string
--position_x : integer
--position_y : integer
--effect : type
--image : pygame_surface
--rect : pygame_rect
--screen : pygame_surface
--sprite_width : integer
--sprite_height : integer
-+__init__(position, screen)
-+update()
-+draw(render_pos)
+abstract class GameObject {
+  -name : string
+  -image : pygame.Surface
+  -rect : pygame.Rect
+  -screen : pygame.Surface
+  -sprite_width : integer
+  -sprite_height : integer
+  +__init__(position, screen)
+  +{abstract} draw(screen, render_pos)
 }
+
 class Rock {
-}
-class Finish {
+  -sprite_image : pygame.Surface
+  +__init__(position, screen)
+  +draw(screen, render_pos)
 }
 
+class Finish {
+  -sprite_image : pygame.Surface
+  +__init__(position, screen)
+  +draw(screen, render_pos)
+}
 
 class Racer {
 -velocity : list[integer,integer]
@@ -91,68 +97,159 @@ class Npc {
 +brain(game_object_list)
 +move_according_current_position(vision_list)
 +randomised_hit_chance()
+  -velocity : list[integer]
+  -max_speed : integer
+  -acceleration : float
+  -vertical_acceleration : float
+  -name : string
+  -sprite_width : integer
+  -sprite_height : integer
+  -position_x : integer
+  -position_y : integer
+  -finished : boolean
+  -finished_time : float
+  -idle_sprite_frames : list[pygame.Surface]
+  -sprite_frames : list[pygame.Surface]
+  -cool_down : integer
+  -idle_cool_down : integer
+  -last_updated_time : integer
+  -idle_frame_index : integer
+  -movement_frame_index : integer
+  +__init__(position, screen)
+  +initial_render()
+  +move_right()
+  +move_up()
+  +move_down()
+  +collision_response()
+  +update()
+  +draw(render_pos)
+  +reached_finish(finished_time)
+}
+
+class NPCRacer {
+  -difficulty : Difficulty
+  -hit_chance : integer
+  -top_vision_square : pygame.Rect
+  -middle_vision_square : pygame.Rect
+  -bottom_vision_square : pygame.Rect
+  -in_the_way : boolean
+  +__init__(position, screen, name, difficulty)
+  +set_difficulty()
+  +draw_vision_square(x, y)
+  +brain(screen, game_object_list)
+  +move_according_current_position(y, screen, game_object_list)
+  +randomised_hit_chance()
 }
 
 class Player {
--name : string
--vertical_speed : integer
-+__init__(position, screen)
-+handle_input(keys)
-+get_player_input()
+  -name : string
+  -vertical_speed : integer
+  +__init__(position, screen)
+  +handle_input(keys)
 }
 
 class GameManager {
--screen : pygame_surface
--player : Player
--background : Background
--running : boolean
--game_state : GameState
--clock : pygame_clock
--difficulty: string
--game_objects : pygame_sprite_group
-+__init__()
-+handle_input()
-+update()
-+render()
-+run()
-+set_timer()
-+get_current_time()
-+stop_time()
-+save_player_time_to_leaderboard()
-+get_racer_rank()
-+sort_racer_rank()
-+all_racers_finsihed()
-'misschien dit een andere class maken? class gamestate of iets in die richting
+  -screen : pygame.Surface
+  -player : Player
+  -npc_racers : pygame.sprite.Group
+  -all_racers : pygame.sprite.Group
+  -background : Background
+  -running : boolean
+  -game_state : StateManager
+  -clock : pygame.time.Clock
+  -start_time : integer
+  -level_manager : LevelManager
+  -game_objects : pygame.sprite.Group
+  -game_object_list : list[pygame.Rect]
+  -finish_objects : pygame.sprite.Group
+  -set_difficulty : Difficulty
+  -particle_system : ParticleSystem
+  +__init__()
+  +setup()
+  +restart_race()
+  +create_race_way()
+  +handle_input()
+  +update()
+  +render()
+  +run()
+  +all_racers_finished()
+  +get_player_rank()
 }
 
 class StateManager {
-    +set_game_state()
-    +get_game_state()
-    +set_settings()
-    +get_settings()
-    +pause_game()
-    +resume_game()
-    +quit_game()
-    +restart_game()
-    +start_game()
+  -game_state : GameState
+  +__init__()
+  +set_game_state(game_state: GameState)
+  +get_game_state()
+  +set_settings()
+  +get_settings()
+  +pause_game()
+  +resume_game()
+  +quit_game()
+  +restart_game()
+  +start_game()
+  +get_race_time()
 }
 
 class Background {
--screen : pygame.Surface
--sprite : pygame.Surface
--sprite_width : INTEGER
-+__init__(screen)
-+draw(player_x)
+  -screen : pygame.Surface
+  -sprite : pygame.Surface
+  -sprite_width : integer
+  +__init__(screen)
+  +draw(player_x)
 }
 
-GameObject <|-- Racer
-Racer <|-- Npc
-GameManager <|-- StateManager
+class ParticleSystem {
+  -particles : list[Particle]
+  -game_manager : GameManager
+  +__init__(game_manager)
+  +add_particle(x, y, spread)
+  +update()
+  +draw(window, render_pos_x)
+  +add_racer_particles()
+}
+
+class Particle {
+  -x : float
+  -y : float
+  -spread : integer
+  -lifetime : integer
+  -size : integer
+  +__init__(x, y, spread)
+  +update()
+  +draw(window, render_pos_x)
+}
+
+class Sprite_loader {
+  +get_sprite_frame(sprite_sheet, proportions, dest, scale, change)
+  +change_boat_wrap(image, change)
+}
+
+enum Difficulty {
+  EASY
+  NORMAL
+  HARD
+}
+
+enum GameState {
+  MAIN_MENU
+  GAME_PLAY
+  PLAYER_FINISHED
+}
+
+Racer <|-- NPCRacer
 Racer <|-- Player
-GameManager o--> "1" Player
-GameManager o--> "1" Background
-GameManager o--> "*" GameObject : game_objects
 GameObject <|-- Rock
 GameObject <|-- Finish
-LevelManager o-- LevelBlock
+GameManager o--> "1" Player
+GameManager o--> "1*" NPCRacer
+GameManager o--> "1" Background
+GameManager o--> "1" UI
+GameManager o--> "1" StateManager
+GameManager o--> "1" LevelManager
+GameManager o--> "1" ParticleSystem
+LevelManager o--> "*" LevelBlock
+ParticleSystem o--> "*" Particle
+Racer o--> "1" Sprite_loader
+
 @enduml

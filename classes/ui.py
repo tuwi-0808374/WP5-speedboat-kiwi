@@ -4,7 +4,7 @@ from classes.enums import GameState
 from constants import *
 
 
-class UI():
+class UI:
     def __init__(self, game_manager):
         self.game_manager = game_manager
         pygame.font.init()
