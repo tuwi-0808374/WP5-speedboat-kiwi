@@ -57,7 +57,7 @@ class GameManager:
                         if block.layout[x][y] > 1:
                             self.npc = Npc(position, self.screen, f'npc{block.layout[x][y]}', self.set_difficulty)
                             # giving different speed to test the finsih time
-                            self.npc.max_speed = random.randint( 10, 20 )
+
                             self.npc.set_difficulty()
                             self.npc_racers.add(self.npc)
                             self.all_racers.add(self.npc)
@@ -93,7 +93,7 @@ class GameManager:
             self.game_objects.update()
             for npc in self.npc_racers:
                 npc.draw_vision_square(npc.rect.x, npc.rect.y)
-                npc.brain(self.screen.get_height(), self.game_object_list)
+                npc.brain(self.game_object_list)
             self.npc_racers.update()
 
             # Check if any racer collides with the finish line

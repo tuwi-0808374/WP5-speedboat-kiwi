@@ -52,6 +52,51 @@ class Finish {
 }
 
 class Racer {
+-velocity : list[integer,integer]
+-max_speed : integer
+-max_vertical_speed : integer
+-acceleration : float
+-vertical_acceleration : float
+-name : string
+-sprite_width : integer
+-sprite_height : integer
+-position_x : integer
+-position_y : integer
+-finished: boolean
+-finished_time : integer
+-idle_sprite_frames = list[]
+-sprite_frames = list[]
+-cool_down = integer
+-idle_cool_down = integer
+-last_updated_time = integer
+-idle_frame_index = integer
+-movement_frame_index = integer
++__init__(position, screen)
++initial_render()
++move_right()
++move_up()
++move_down()
++collisie_response()
++draw(render_pos)
++reached_finish(finished_time)
+}
+
+class Npc {
+-hit_chance: integer
+-difficulty: string
+-path : list[]
+-screen_height : integer
+-ray_points : integer
+-vision_square : pygame.Rect
+-vision_square_list : list[]
+-current_target : list[x, y]
++__init__(position, screen)
++set_difficulty()
++draw_vision_square(x,y)
++draw_row_vision_squares(vision_x,game_object_list)
++brain(game_object_list)
++move_according_current_position(vision_list)
++randomised_hit_chance()
   -velocity : list[integer]
   -max_speed : integer
   -acceleration : float

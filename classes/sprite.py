@@ -48,7 +48,6 @@ class Sprite_loader:
                 "color": change_color_dark
             },
             ]
-        print(colors)
         for x in range(width):
             for y in range(height):
                 for color in colors:
