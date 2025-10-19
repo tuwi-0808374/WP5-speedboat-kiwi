@@ -1,6 +1,7 @@
 import random
 import pygame
 
+from classes import level_manager
 from classes.particle_system import ParticleSystem
 from classes.state_manager import StateManager
 from constants import *
@@ -24,8 +25,11 @@ class GameManager:
         self.background = Background(self.screen)
         self.clock = pygame.time.Clock()
         self.start_time = pygame.time.get_ticks()
+
         self.level_manager = LevelManager()
-        self.create_race_way()
+        self.race_way = self.level_manager.create_race_way(10, Difficulty.EASY)
+        self.place_race_way()
+
         self.particle_system = ParticleSystem(self)
 
     def setup(self):
@@ -41,10 +45,10 @@ class GameManager:
 
     def restart_race(self):
         self.setup()
-        self.create_race_way()
+        self.place_race_way()
 
-    def create_race_way(self):
-        race_way = self.level_manager.generate_race_way(10, difficulty=self.set_difficulty)
+    def place_race_way(self):
+        race_way = self.race_way.level_blocks
         for block_index, block in enumerate(race_way):
             for x in range(len(block.layout)):
                 for y in range(len(block.layout[0])):
