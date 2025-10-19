@@ -1,7 +1,9 @@
-from classes.level_block import LevelBlock
-from classes.enums import Difficulty
 import constants
+from classes.enums import Difficulty
+from classes.level_block import LevelBlock
 from classes.race_way_easy import RaceWayEasy
+from classes.race_way_hard import RaceWayHard
+from classes.race_way_normal import RaceWayNormal
 
 
 class LevelManager:
@@ -17,4 +19,8 @@ class LevelManager:
     def create_race_way(self, length: int, difficulty: Difficulty):
         if difficulty == Difficulty.EASY:
             return RaceWayEasy(self.level_data, length)
+        if difficulty == Difficulty.NORMAL:
+            return RaceWayNormal(self.level_data, length)
+        if difficulty == Difficulty.HARD:
+            return RaceWayHard(self.level_data, length)
         return None

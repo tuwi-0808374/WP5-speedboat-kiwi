@@ -27,7 +27,7 @@ class GameManager:
         self.start_time = pygame.time.get_ticks()
 
         self.level_manager = LevelManager()
-        self.race_way = self.level_manager.create_race_way(10, Difficulty.EASY)
+        self.race_way = self.level_manager.create_race_way(10, Difficulty.NORMAL)
         self.place_race_way()
 
         self.particle_system = ParticleSystem(self)
