@@ -40,7 +40,6 @@ class GameManager:
         self.game_objects = pygame.sprite.Group()
         self.game_object_list = []
         self.finish_objects = pygame.sprite.Group()
-        self.level_manager = LevelManager()
 
 
     def restart_race(self):
