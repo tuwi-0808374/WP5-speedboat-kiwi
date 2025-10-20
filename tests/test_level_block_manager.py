@@ -47,4 +47,33 @@ class TestLevelBlockManager:
 
         assert expected_result == sum_of_start_position, "Block is valid because it contains int values of 1, 2, 3, 4, 5"
 
+    def test_is_test_failed(self, setup):
+        """Test if a test is failed."""
+        new_race_way = self.level_manager.create_race_way(123, None)
+        expected_result = None
+        assert expected_result == new_race_way, "result should be None because no diffculty is given"
+
+    def test_if_hard_race_way_has_hard_block(self, setup):
+        """Test if hard race way has hard block."""
+        new_race_way = self.level_manager.create_race_way(123, Difficulty.HARD)
+        found_hard_block = False
+        for block in new_race_way.level_blocks:
+            if block.difficulty == Difficulty.HARD:
+                found_hard_block = True
+                break
+        assert found_hard_block, "The hard race way should have hard block"
+
+    def test_if_normal_race_way_has_NOT_hard_block(self, setup):
+        """Test if normal raceway has not a hard block"""
+        new_race_way = self.level_manager.create_race_way(123, Difficulty.NORMAL)
+        found_hard_block = False
+        for block in new_race_way.level_blocks:
+            if block.difficulty == Difficulty.HARD:
+                found_hard_block = True
+                break
+        assert found_hard_block == False, "The normal race way should not have hard block"
+
+
+
+
 
