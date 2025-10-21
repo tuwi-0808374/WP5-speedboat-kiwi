@@ -21,9 +21,3 @@ class Rock(GameObject):
             if self.rect.colliderect(target.rect):
                 print(f"{self.name} collided with {target.name}")
                 target.collision_response()
-
-
-
-
-        # if self.game_object_collision():
-        #     self.target.collision_response()
