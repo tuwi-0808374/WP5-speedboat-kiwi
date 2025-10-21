@@ -1,9 +1,8 @@
-import os
-
+from abc import ABC, abstractmethod
 import pygame
 import constants
 
-class GameObject(pygame.sprite.Sprite):
+class GameObject(ABC, pygame.sprite.Sprite):
     def __init__(self, position, screen, target):
         super().__init__()
         self.image = pygame.Surface((constants.TILE_SIZE, constants.TILE_SIZE))
@@ -22,8 +21,6 @@ class GameObject(pygame.sprite.Sprite):
             return True
         return False
 
-    def update(self):
-        pass
-
+    @abstractmethod
     def draw(self, screen, render_pos):
         pass

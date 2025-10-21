@@ -20,7 +20,7 @@ def npc_racer():
 
 def test_set_difficulty(npc_racer):
     npc_racer.set_difficulty()
-    assert npc_racer.hit_chance == 80, "npc got difficulty from gamemanager"
+    assert npc_racer.hit_chance == 60, "npc got difficulty from gamemanager"
 
 def test_randomised_hit_chance(npc_racer):
     amount_right = []
@@ -30,7 +30,7 @@ def test_randomised_hit_chance(npc_racer):
         for i in range(10000):
             if npc_racer.randomised_hit_chance():
                 amount += 1
-        if amount > 7000 and amount < 10000:
+        if amount > 5500 and amount < 6500:
             amount_right.append(True)
         else:
             amount_right.append(False)
