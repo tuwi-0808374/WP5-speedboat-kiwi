@@ -12,6 +12,7 @@ from classes.rock import Rock
 from classes.finish import Finish
 from classes.ui import UI
 from classes.enums import *
+from classes.main_menu import MainMenu
 
 class GameManager:
     def __init__(self):
@@ -27,6 +28,8 @@ class GameManager:
         self.level_manager = LevelManager()
         self.create_race_way()
         self.particle_system = ParticleSystem(self)
+        self.main_menu = MainMenu(self)
+        self.game_state.set_state(GameState.MAIN_MENU)
 
     def setup(self):
         self.npc_racers = pygame.sprite.Group()
@@ -77,6 +80,8 @@ class GameManager:
 
     def handle_input(self):
         for event in pygame.event.get():
+            if self.game_state.get_state() == GameState.MAIN_MENU:
+                self.main_menu.handle_input(event)
             if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
                 self.running = False
             if event.type == pygame.KEYDOWN:
@@ -86,6 +91,10 @@ class GameManager:
         self.player.handle_input(keys)
 
     def update(self):
+        # MAIN MENU STATE
+        if self.game_state.get_state() == GameState.MAIN_MENU:
+            return
+
         # GAMEPLAY STATE
         if self.game_state.get_state() == GameState.GAME_PLAY or self.game_state.get_state() == GameState.PLAYER_FINISHED:
             self.player.update()
@@ -115,10 +124,6 @@ class GameManager:
             if self.player.finished_time > 0:
                 self.game_state.set_state(GameState.PLAYER_FINISHED)
 
-        # MAIN MENU STATE
-        elif self.game_state.get_state() == GameState.MAIN_MENU:
-            # hier de logica voor de main menu
-            pass
 
     def all_racers_finished(self):
         if not self.player.finished:
@@ -136,6 +141,12 @@ class GameManager:
         return -1
 
     def render(self):
+
+        if self.game_state.get_state() == GameState.MAIN_MENU:
+            self.main_menu.render()
+            pygame.display.flip()
+            return
+
         pygame.font.init()
         self.screen.fill((0, 128, 255))
         render_pos = (self.player.rect.x, self.player.rect.y)
