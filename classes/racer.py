@@ -75,9 +75,11 @@ class Racer(pygame.sprite.Sprite):
 
     # if a racer this an object there forward velocity gets halved
     def collision_response(self):
-        new_velocity = self.velocity[0] / 2
-        # rounds the new velocity to the closest number devisable by 5
-        self.velocity[0] = 5 * round(new_velocity/ 5)
+        if self.velocity[0] >= 3:
+            new_velocity = self.velocity[0] / 2
+            # rounds the new velocity to the closest number devisable by 5
+            self.velocity[0] = 5 * round(new_velocity/ 5)
+
     # update the racers rectangle with the velocity while check if it stays on the screen then draw it
     def update(self):
         self.rect.x += self.velocity[0]

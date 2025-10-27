@@ -1,4 +1,4 @@
-from classes.particle import Particle
+from classes.particle.particle import Particle
 
 # https://www.makeuseof.com/pygame-games-special-effects-particle-systems-visual-enhancements/
 class ParticleSystem:
