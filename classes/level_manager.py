@@ -1,9 +1,9 @@
 import constants
 from classes.enums import Difficulty
 from classes.level_block import LevelBlock
-from classes.race_way_easy import RaceWayEasy
-from classes.race_way_hard import RaceWayHard
-from classes.race_way_normal import RaceWayNormal
+from classes.race_way.race_way_easy import RaceWayEasy
+from classes.race_way.race_way_hard import RaceWayHard
+from classes.race_way.race_way_normal import RaceWayNormal
 
 
 class LevelManager:

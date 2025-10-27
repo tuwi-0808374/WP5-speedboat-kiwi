@@ -1,8 +1,6 @@
-import random
 import pygame
 
-from classes import level_manager
-from classes.particle_system import ParticleSystem
+from classes.particle.particle_system import ParticleSystem
 from classes.state_manager import StateManager
 from constants import *
 from classes.player import Player

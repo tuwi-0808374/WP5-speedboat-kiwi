@@ -1,6 +1,6 @@
 import random
 from classes.enums import Difficulty
-from classes.race_way import RaceWay
+from classes.race_way.race_way import RaceWay
 
 
 class RaceWayEasy(RaceWay):
