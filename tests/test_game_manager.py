@@ -1,7 +1,7 @@
 import pytest
 import pygame
 
-from classes.enums import Difficulty
+from classes.enums import Difficulty, GameState
 from classes.game_manager import GameManager
 from classes.finish import Finish
 from classes.game_object import GameObject
@@ -73,3 +73,10 @@ def test_player_rank_is_last(setup):
         temp_x += 100
     setup.player.rect.x = 0
     assert setup.get_player_rank() == len(setup.all_racers), "The player has ranked last"
+
+def test_count_down(setup):
+    """Test if after the countdown the race is started"""
+    assert setup.game_state.get_state() == GameState.COUNT_DOWN, "The game should in countdown state"
+    setup.count_down = 0
+    setup.update()
+    assert setup.game_state.get_state() == GameState.GAME_PLAY, "The game should be in gameplay state"
