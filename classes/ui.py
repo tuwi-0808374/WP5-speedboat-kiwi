@@ -52,7 +52,7 @@ class UI:
                 # print(f"racer: {racer.name} time: {racer.finished_time}")
 
                 text_surface = self.my_font.render(f"racer: {racer.name} time: {racer.finished_time}", False, (0, 0, 0))
-                self.game_manager.scren.blit(text_surface, (SCREEN_WIDTH/2 - 100, SCREEN_HEIGHT/3 + offset_y))
+                self.game_manager.screen.blit(text_surface, (SCREEN_WIDTH/2 - 100, SCREEN_HEIGHT/3 + offset_y))
                 offset_y += 30
 
     def show_count_down(self):

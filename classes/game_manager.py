@@ -84,6 +84,8 @@ class GameManager:
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_r:
                     self.restart_race()
+
+    def player_input(self):
         keys = pygame.key.get_pressed()
         self.player.handle_input(keys)
 
@@ -98,6 +100,7 @@ class GameManager:
 
         # GAMEPLAY STATE
         if self.game_state.get_state() == GameState.GAME_PLAY or self.game_state.get_state() == GameState.PLAYER_FINISHED:
+            self.player_input()
             self.player.update()
             self.particle_system.update()
             self.game_objects.update()
