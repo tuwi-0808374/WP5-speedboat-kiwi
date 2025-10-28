@@ -12,6 +12,7 @@ from classes.finish import Finish
 from classes.ui import UI
 from classes.enums import *
 from classes.main_menu import MainMenu
+from classes.end_screen import EndScreen
 
 class GameManager:
     def __init__(self):
@@ -33,6 +34,7 @@ class GameManager:
         self.particle_system = ParticleSystem(self)
         self.main_menu = MainMenu(self)
         self.game_state.set_state(GameState.MAIN_MENU)
+        self.end_screen = EndScreen(self)
 
     def setup(self):
         self.npc_racers = pygame.sprite.Group()
@@ -89,6 +91,8 @@ class GameManager:
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_r:
                     self.restart_race()
+            if self.game_state.get_state() == GameState.END_SCREEN:
+                self.end_screen.handle_input(event)
 
     def player_input(self):
         keys = pygame.key.get_pressed()
@@ -137,6 +141,10 @@ class GameManager:
             if self.player.finished_time > 0:
                 self.game_state.set_state(GameState.PLAYER_FINISHED)
 
+            if self.game_state.get_state() == GameState.PLAYER_FINISHED:
+                if self.all_racers_finished():
+                    self.game_state.set_state(GameState.END_SCREEN)
+
 
     def all_racers_finished(self):
         if not self.player.finished:
@@ -157,6 +165,11 @@ class GameManager:
 
         if self.game_state.get_state() == GameState.MAIN_MENU:
             self.main_menu.render()
+            pygame.display.flip()
+            return
+
+        if self.game_state.get_state() == GameState.END_SCREEN:
+            self.end_screen.render()
             pygame.display.flip()
             return
 

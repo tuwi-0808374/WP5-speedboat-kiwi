@@ -32,7 +32,7 @@ class MainMenu:
                 elif event.key == pygame.K_RETURN:
                     if self.selected_option == 0: #start game
                         self.game.restart_race()
-                        self.game.game_state.set_state(GameState.GAME_PLAY)
+                        self.game.game_state.set_state(GameState.COUNT_DOWN)
                     elif self.selected_option == 1: #options
                         self.menu_state = "options"
                     elif self.selected_option == 2: #quit
@@ -58,20 +58,20 @@ class MainMenu:
         self.screen.blit(self.sprite, (0,0))
 
         if self.menu_state == "main":
-            title = self.font.render("Ocean Racer", True, (255, 209, 26))
+            title = self.font.render("Ocean Racer", True, (0, 0, 255))
             self.screen.blit(title, (SCREEN_WIDTH//2 - title.get_width()//2, 100))
 
             for i, option in enumerate(self.options):
-                color = (50, 50, 50) if i != self.selected_option else (255, 209, 26)
+                color = (50, 50, 50) if i != self.selected_option else (0, 0, 255)
                 text = self.small_font.render(option, True, color)
                 self.screen.blit(text, (SCREEN_WIDTH//2 - text.get_width()//2, 300 + i * 60))
 
         elif self.menu_state == "options":
-            title = self.font.render("Options", True, (255, 209, 26))
+            title = self.font.render("Options", True, (0, 0, 255))
             self.screen.blit(title, (SCREEN_WIDTH//2 - title.get_width()//2, 100))
 
             for i, option in enumerate(self.options_menu_choices):
-                color = (50, 50, 50) if i != self.selected_option_options_menu else (255, 209, 26)
+                color = (50, 50, 50) if i != self.selected_option_options_menu else (0, 0, 255)
                 if option == "Difficulty":
                     difficulty_text = f"{option}: {self.difficulty_options[self.selected_difficulty]}"
                     text = self.small_font.render(difficulty_text, True, color)
