@@ -23,7 +23,7 @@ class GameManager:
         self.background = Background(self.screen)
         self.clock = pygame.time.Clock()
         self.start_time = pygame.time.get_ticks()
-        self.count_down = 3.5
+        self.count_down = 3
 
         self.level_manager = LevelManager()
         self.race_way = self.level_manager.create_race_way(10, Difficulty.NORMAL)

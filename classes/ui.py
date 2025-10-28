@@ -3,7 +3,6 @@ import pygame
 from classes.enums import GameState
 from constants import *
 
-
 class UI:
     def __init__(self, game_manager):
         self.game_manager = game_manager
@@ -13,7 +12,6 @@ class UI:
 
     def render(self):
         state = self.game_manager.game_state.get_state()
-
 
         if state == GameState.COUNT_DOWN:
             self.show_count_down()
@@ -45,12 +43,9 @@ class UI:
         self.game_manager.screen.blit(text_surface, (SCREEN_WIDTH / 2 - 100, SCREEN_HEIGHT / 3 - 100))
 
         sorted_racers = sorted(self.game_manager.all_racers, key=lambda x: x.finished_time, reverse=False)
-        # print("Here are the results...:")
         offset_y = 0
         for racer in sorted_racers:
             if racer.finished_time > 0:
-                # print(f"racer: {racer.name} time: {racer.finished_time}")
-
                 text_surface = self.my_font.render(f"racer: {racer.name} time: {racer.finished_time}", False, (0, 0, 0))
                 self.game_manager.screen.blit(text_surface, (SCREEN_WIDTH/2 - 100, SCREEN_HEIGHT/3 + offset_y))
                 offset_y += 30
