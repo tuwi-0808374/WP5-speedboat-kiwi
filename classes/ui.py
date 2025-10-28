@@ -14,6 +14,10 @@ class UI:
     def render(self):
         state = self.game_manager.game_state.get_state()
 
+
+        if state == GameState.COUNT_DOWN:
+            return
+
         if state == GameState.MAIN_MENU:
             pass
 
