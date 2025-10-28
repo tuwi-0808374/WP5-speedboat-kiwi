@@ -11,6 +11,8 @@ from classes.rock import Rock
 from classes.finish import Finish
 from classes.ui import UI
 from classes.enums import *
+from classes.main_menu import MainMenu
+from classes.end_screen import EndScreen
 
 class GameManager:
     def __init__(self):
@@ -30,6 +32,9 @@ class GameManager:
         self.place_race_way()
 
         self.particle_system = ParticleSystem(self)
+        self.main_menu = MainMenu(self)
+        self.game_state.set_state(GameState.MAIN_MENU)
+        self.end_screen = EndScreen(self)
 
     def setup(self):
         self.npc_racers = pygame.sprite.Group()
@@ -79,17 +84,25 @@ class GameManager:
 
     def handle_input(self):
         for event in pygame.event.get():
+            if self.game_state.get_state() == GameState.MAIN_MENU:
+                self.main_menu.handle_input(event)
             if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
                 self.running = False
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_r:
                     self.restart_race()
+            if self.game_state.get_state() == GameState.END_SCREEN:
+                self.end_screen.handle_input(event)
 
     def player_input(self):
         keys = pygame.key.get_pressed()
         self.player.handle_input(keys)
 
     def update(self):
+        # MAIN MENU STATE
+        if self.game_state.get_state() == GameState.MAIN_MENU:
+            return
+
         # COUNT DOWN STATE
         if self.game_state.get_state() == GameState.COUNT_DOWN:
             count_time = (pygame.time.get_ticks() - self.start_time) / 1000
@@ -128,10 +141,10 @@ class GameManager:
             if self.player.finished_time > 0:
                 self.game_state.set_state(GameState.PLAYER_FINISHED)
 
-        # MAIN MENU STATE
-        elif self.game_state.get_state() == GameState.MAIN_MENU:
-            # hier de logica voor de main menu
-            pass
+            if self.game_state.get_state() == GameState.PLAYER_FINISHED:
+                if self.all_racers_finished():
+                    self.game_state.set_state(GameState.END_SCREEN)
+
 
     def all_racers_finished(self):
         if not self.player.finished:
@@ -149,6 +162,17 @@ class GameManager:
         return -1
 
     def render(self):
+
+        if self.game_state.get_state() == GameState.MAIN_MENU:
+            self.main_menu.render()
+            pygame.display.flip()
+            return
+
+        if self.game_state.get_state() == GameState.END_SCREEN:
+            self.end_screen.render()
+            pygame.display.flip()
+            return
+
         pygame.font.init()
         self.screen.fill((0, 128, 255))
         render_pos = (self.player.rect.x, self.player.rect.y)

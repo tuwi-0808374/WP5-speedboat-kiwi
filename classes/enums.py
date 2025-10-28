@@ -10,3 +10,4 @@ class GameState(Enum):
     GAME_PLAY = 1
     PLAYER_FINISHED = 2
     COUNT_DOWN = 3
+    END_SCREEN = 4

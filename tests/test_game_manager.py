@@ -76,6 +76,7 @@ def test_player_rank_is_last(setup):
 
 def test_count_down(setup):
     """Test if after the countdown the race is started"""
+    setup.game_state.set_state(GameState.COUNT_DOWN)
     assert setup.game_state.get_state() == GameState.COUNT_DOWN, "The game should in countdown state"
     setup.count_down = 0
     setup.update()
