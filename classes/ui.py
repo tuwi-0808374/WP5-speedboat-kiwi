@@ -16,7 +16,7 @@ class UI:
 
 
         if state == GameState.COUNT_DOWN:
-            return
+            self.show_count_down()
 
         if state == GameState.MAIN_MENU:
             pass
@@ -52,5 +52,15 @@ class UI:
                 # print(f"racer: {racer.name} time: {racer.finished_time}")
 
                 text_surface = self.my_font.render(f"racer: {racer.name} time: {racer.finished_time}", False, (0, 0, 0))
-                self.game_manager.screen.blit(text_surface, (SCREEN_WIDTH/2 - 100, SCREEN_HEIGHT/3 + offset_y))
+                self.game_manager.scren.blit(text_surface, (SCREEN_WIDTH/2 - 100, SCREEN_HEIGHT/3 + offset_y))
                 offset_y += 30
+
+    def show_count_down(self):
+        time_in_seconds = (pygame.time.get_ticks() - self.game_manager.start_time) / 1000
+        time_in_seconds = self.game_manager.count_down - time_in_seconds
+        if time_in_seconds <= 1:
+            time_in_seconds = "GO!"
+        else:
+            time_in_seconds = int(time_in_seconds)
+        text_surface = self.my_font.render(f"{time_in_seconds}", False, (0, 0, 0))
+        self.game_manager.screen.blit(text_surface, (SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 - 100))

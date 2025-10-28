@@ -23,7 +23,7 @@ class GameManager:
         self.background = Background(self.screen)
         self.clock = pygame.time.Clock()
         self.start_time = pygame.time.get_ticks()
-        self.count_down = 3
+        self.count_down = 3.5
 
         self.level_manager = LevelManager()
         self.race_way = self.level_manager.create_race_way(10, Difficulty.NORMAL)
@@ -90,9 +90,9 @@ class GameManager:
     def update(self):
         # COUNT DOWN STATE
         if self.game_state.get_state() == GameState.COUNT_DOWN:
-            count = (pygame.time.get_ticks() - self.start_time) / 1000 > self.count_down
-            print(count)
-            if count:
+            count_time = (pygame.time.get_ticks() - self.start_time) / 1000
+            count_down_over = count_time > self.count_down
+            if count_down_over:
                 self.game_state.set_state(GameState.GAME_PLAY)
             return
 
