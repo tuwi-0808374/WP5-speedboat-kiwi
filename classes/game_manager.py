@@ -23,6 +23,7 @@ class GameManager:
         self.background = Background(self.screen)
         self.clock = pygame.time.Clock()
         self.start_time = pygame.time.get_ticks()
+        self.count_down = 3
 
         self.level_manager = LevelManager()
         self.race_way = self.level_manager.create_race_way(10, Difficulty.NORMAL)
@@ -33,7 +34,7 @@ class GameManager:
     def setup(self):
         self.npc_racers = pygame.sprite.Group()
         self.all_racers = pygame.sprite.Group()
-        self.game_state.set_state(GameState.GAME_PLAY)
+        self.game_state.set_state(GameState.COUNT_DOWN)
         self.start_time = pygame.time.get_ticks()
         self.game_objects = pygame.sprite.Group()
         self.game_object_list = []
@@ -83,12 +84,23 @@ class GameManager:
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_r:
                     self.restart_race()
+
+    def player_input(self):
         keys = pygame.key.get_pressed()
         self.player.handle_input(keys)
 
     def update(self):
+        # COUNT DOWN STATE
+        if self.game_state.get_state() == GameState.COUNT_DOWN:
+            count_time = (pygame.time.get_ticks() - self.start_time) / 1000
+            count_down_over = count_time > self.count_down
+            if count_down_over:
+                self.game_state.set_state(GameState.GAME_PLAY)
+            return
+
         # GAMEPLAY STATE
         if self.game_state.get_state() == GameState.GAME_PLAY or self.game_state.get_state() == GameState.PLAYER_FINISHED:
+            self.player_input()
             self.player.update()
             self.particle_system.update()
             self.game_objects.update()
