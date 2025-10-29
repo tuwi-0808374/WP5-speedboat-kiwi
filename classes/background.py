@@ -1,9 +1,12 @@
+import os
+
 import pygame
 
 class Background:
     def __init__(self, screen):
         self.screen = screen
-        self.sprite = pygame.image.load('assets/sprites/water-7434530_640.png').convert_alpha()
+        source_file_dir = os.path.dirname(os.path.abspath(__file__))
+        self.sprite = pygame.image.load(os.path.join(source_file_dir, '../assets/sprites/water-7434530_640.png'))
         self.sprite_width = 640
 
     def draw(self, player_x):
