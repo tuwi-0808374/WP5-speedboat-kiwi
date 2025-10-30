@@ -4,7 +4,7 @@ from classes.particle.particle_system import ParticleSystem
 from classes.state_manager import StateManager
 from constants import *
 from classes.player import Player
-from classes.npc_racer import Npc
+
 from classes.background import Background
 from classes.level_manager import LevelManager
 from classes.rock import Rock
@@ -14,11 +14,15 @@ from classes.enums import *
 from classes.main_menu import MainMenu
 from classes.end_screen import EndScreen
 
+from classes.npc_classes.easy_npc_racer import EasyNpc
+from classes.npc_classes.npc_racer import Npc_racer
+
+
 class GameManager:
     def __init__(self):
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
         self.ui = UI(self)
-        self.set_difficulty = Difficulty.HARD
+        self.set_difficulty = Difficulty.EASY
         self.running = True
         self.game_state = StateManager()
         self.setup()
@@ -62,12 +66,14 @@ class GameManager:
                             self.player = Player(position, self.screen)
                             self.all_racers.add(self.player)
                         if block.layout[x][y] > 1:
-                            self.npc = Npc(position, self.screen, f'npc{block.layout[x][y]}', self.set_difficulty)
+                            if self.set_difficulty == Difficulty.EASY:
+                                self.npc = EasyNpc(position, self.screen, f'npc{block.layout[x][y]}')
+
                             # giving different speed to test the finsih time
 
-                            self.npc.set_difficulty()
-                            self.npc_racers.add(self.npc)
-                            self.all_racers.add(self.npc)
+                                # self.npc.set_difficulty()
+                                self.npc_racers.add(self.npc)
+                                self.all_racers.add(self.npc)
                     # finish line
                     elif block_index == len(race_way) - 1:
                         if block.layout[x][y] == 10:
@@ -117,9 +123,13 @@ class GameManager:
             self.player.update()
             self.particle_system.update()
             self.game_objects.update()
-            for npc in self.npc_racers:
-                npc.draw_vision_square(npc.rect.x, npc.rect.y)
-                npc.brain(self.game_object_list)
+            if self.set_difficulty != Difficulty.EASY:
+                for npc in self.npc_racers:
+                    npc.draw_vision_square(npc.rect.x, npc.rect.y)
+                    npc.brain(self.game_object_list)
+            else:
+                for npc in self.npc_racers:
+                    npc.brain()
             self.npc_racers.update()
 
             # Check if any racer collides with the finish line
@@ -187,7 +197,9 @@ class GameManager:
         for npc in self.npc_racers:
             adjusted_x = npc.rect.x - (self.player.rect.x - 100)
             npc.draw((adjusted_x, npc.rect.y))
-            npc.draw_vision_square(adjusted_x, npc.rect.y)
+            if self.set_difficulty == Difficulty.NORMAL or self.set_difficulty == Difficulty.HARD:
+
+                npc.draw_vision_square(adjusted_x, npc.rect.y)
 
         for sprite in self.game_objects:
             adjusted_x = sprite.rect.x - (self.player.rect.x - 100)

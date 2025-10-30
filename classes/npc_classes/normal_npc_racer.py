@@ -1,8 +1,7 @@
-from classes.racer import Racer
+from classes.npc_classes.old_npc import Npc
 import pygame
 import random
-from classes.enums import Difficulty
-class Npc(Racer):
+class Hard_npc(Npc):
     def __init__(self, position, screen, name, difficulty):
         super().__init__(position, screen)
         self.image.fill((255, 255, 0))
@@ -15,14 +14,6 @@ class Npc(Racer):
         self.vision_square = pygame.Rect
         self.vision_square_list = []
         self.current_target = [self.rect.x, self.rect.y]
-
-    def set_difficulty(self):
-        if self.difficulty == Difficulty.EASY:
-            self.hit_chance = 60
-        elif self.difficulty == Difficulty.NORMAL:
-            self.hit_chance = 20
-        elif self.difficulty == Difficulty.HARD:
-            self.hit_chance = 5
 
     # draws square that detects if a rock is infront of the boat
     def draw_vision_square(self, x, y):
