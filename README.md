@@ -1,5 +1,13 @@
+# Ocean Racer
+Speedboat Racer is een top-down racegame waarin je met een speedboot tegen AI-tegenstanders racet over een scrollend waterparcours; je bestuurt gas, rem en stuur via toetsduur, moet binnen de tijd als eerste finishen en ziet positie en timer in beeld. De game is ontwikkeld als school project.
 
-
+# Features
+  - AI tegenstanders in verschillende moeilijkheidsgraden
+  - AI brein, ontwijkings mechanisme van obstacles
+  - TIjdens gameplay is de rank continu zichtbaar in de UI
+  - Automatisch scrollende camera die de spelerboot bijhoud
+  - Bij finish tijdens te zien van alle racers
+  - Race parkour uniek voor elke moeilijkheids graad
 
 # Objectgeoriënteerd ontwerp (OOP, UML, SOLID)
 
@@ -10,3 +18,4 @@ Klassendiagram
 SOLID diagram
 
 Er is een baseclass RaceWay die gedeeltelijk abstract is en de gemeenschappelijke logica bevat, zoals het toevoegen van start- en finishblokken. Door deze opzet hoef je alleen een **child class** te dupliceren en aan te passen om een nieuwe moeilijkheidsgraad toe te voegen bijvoorbeeld RaceWayExtreme. Deze refactor heeft gezorgd voor een schone structuur zonder een brij aan if-else-statements. Bestaande code hoeft nauwelijks aangepast te worden en het systeem is nu extendable: nieuwe varianten kunnen worden geïntroduceerd zonder de huidige logica te verstoren.
+
