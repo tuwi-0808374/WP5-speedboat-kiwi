@@ -15,6 +15,8 @@ from classes.main_menu import MainMenu
 from classes.end_screen import EndScreen
 
 from classes.npc_classes.easy_npc_racer import EasyNpc
+from classes.npc_classes.normal_npc_racer import NormalNpc
+from classes.npc_classes.hard_npc_racer import HardNpc
 from classes.npc_classes.npc_racer import Npc_racer
 
 
@@ -22,7 +24,7 @@ class GameManager:
     def __init__(self):
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
         self.ui = UI(self)
-        self.set_difficulty = Difficulty.EASY
+        self.set_difficulty = Difficulty.NORMAL
         self.running = True
         self.game_state = StateManager()
         self.setup()
@@ -68,10 +70,14 @@ class GameManager:
                         if block.layout[x][y] > 1:
                             if self.set_difficulty == Difficulty.EASY:
                                 self.npc = EasyNpc(position, self.screen, f'npc{block.layout[x][y]}')
-
+                            elif self.set_difficulty == Difficulty.NORMAL:
+                                self.npc = NormalNpc(position, self.screen, f'npc{block.layout[x][y]}')
+                            elif self.set_difficulty == Difficulty.HARD:
+                                self.npc = HardNpc(position, self.screen, f'npc{block.layout[x][y]}')
                             # giving different speed to test the finsih time
 
                                 # self.npc.set_difficulty()
+                            if self.npc:
                                 self.npc_racers.add(self.npc)
                                 self.all_racers.add(self.npc)
                     # finish line
@@ -123,13 +129,11 @@ class GameManager:
             self.player.update()
             self.particle_system.update()
             self.game_objects.update()
-            if self.set_difficulty != Difficulty.EASY:
-                for npc in self.npc_racers:
+            for npc in self.npc_racers:
+                if self.set_difficulty != Difficulty.EASY:
                     npc.draw_vision_square(npc.rect.x, npc.rect.y)
-                    npc.brain(self.game_object_list)
-            else:
-                for npc in self.npc_racers:
-                    npc.brain()
+                npc.brain(self.game_object_list)
+
             self.npc_racers.update()
 
             # Check if any racer collides with the finish line

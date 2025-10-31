@@ -12,10 +12,10 @@ class Racer(pygame.sprite.Sprite):
         self.rect.topleft = position
         self.screen = screen
         self.velocity = [0, 0]
-        self.max_speed = 14
-        self.max_vertical_speed = 8
+        self.max_speed = 10
+        self.max_vertical_speed = 5
         self.acceleration = 0.2
-        self.vertical_acceleration = 0.8
+        self.vertical_acceleration = 1
         self.name = "Racer"
         self.sprite_width = 100
         self.sprite_height = 50

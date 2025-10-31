@@ -1,13 +1,11 @@
-from classes.npc_classes.old_npc import Npc
+from classes.npc_classes.npc_racer import Npc_racer
 import pygame
 import random
-class Hard_npc(Npc):
-    def __init__(self, position, screen, name, difficulty):
-        super().__init__(position, screen)
-        self.image.fill((255, 255, 0))
-        self.name = name
-        self.hit_chance =0
-        self.difficulty = difficulty
+
+class NormalNpc(Npc_racer):
+    def __init__(self, position, screen, name):
+        super().__init__(position, screen,name)
+        self.hit_chance = 10
         self.path = []
         self.screen_height = screen.get_height()
         self.ray_points = int(self.screen_height / 50)
@@ -39,9 +37,6 @@ class Hard_npc(Npc):
         # npcs will always move right
         self.move_right()
         # uses "hit_chance" to decide to randomly move up or down
-        if random.randrange((self.hit_chance * 30)) < self.hit_chance:
-            self.velocity[1]=0
-            random.choice((self.move_up, self.move_down))()
         # checks if the main vision square hits a rock then draws a row
         if self.vision_square.collidelist(game_object_list) >=0:
             possible_path = self.draw_row_vision_squares(self.vision_square.x, game_object_list)
@@ -58,17 +53,10 @@ class Hard_npc(Npc):
         if self.current_target[1] != self.rect.y:
             # checks if the boat is below the path and if the boat is moving down
             if self.current_target[1] < self.rect.y:
-                # if self.velocity[1] > 0: self.velocity[1] = 0
                 self.move_up()
             elif self.current_target[1] > self.rect.y:
-                # if self.velocity[1] < 0: self.velocity[1] = 0
                 self.move_down()
         else:
             # makes boat float forward by removing any remaining vertical velocity
             # to make npc reaction feel faster
             self.velocity[1] = 0
-
-    # moet nog implementer
-    def randomised_hit_chance(self):
-        if random.randrange(100) < self.hit_chance:
-            return True

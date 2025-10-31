@@ -9,7 +9,7 @@ class EasyNpc(Npc_racer):
         self.movement_chance = 50
         self.last_move_time=0
 
-    def brain(self):
+    def brain(self,game_object_list):
         current_time =  pygame.time.get_ticks()
         self.move_right()
 

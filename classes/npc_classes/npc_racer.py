@@ -10,5 +10,5 @@ class Npc_racer(ABC,Racer):
         self.name = name
 
     @abstractmethod
-    def brain(self):
+    def brain(self,game_objects_list:list):
         pass
