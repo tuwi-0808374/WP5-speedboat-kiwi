@@ -19,4 +19,9 @@ SOLID diagram
 
 Er is een baseclass RaceWay die gedeeltelijk abstract is en de gemeenschappelijke logica bevat, zoals het toevoegen van start- en finishblokken. Door deze opzet hoef je alleen een child class te dupliceren en aan te passen om een nieuwe moeilijkheidsgraad toe te voegen bijvoorbeeld RaceWayExtreme. Deze refactor heeft gezorgd voor een schone structuur zonder een brij aan if-else-statements. Bestaande code hoeft nauwelijks aangepast te worden en het systeem is nu extendable: nieuwe varianten kunnen worden geïntroduceerd zonder de huidige logica te verstoren.
 
+#Sprint planning
+
+<img width="1591" height="761" alt="image" src="https://github.com/user-attachments/assets/328927c1-a039-43ba-ae8c-9933dae9c404" />
+
+<img width="449" height="481" alt="image" src="https://github.com/user-attachments/assets/0022961d-c202-48bb-bf59-6e163c6c1919" />
 
