@@ -17,7 +17,7 @@ from classes.end_screen import EndScreen
 from classes.npc_classes.easy_npc_racer import EasyNpc
 from classes.npc_classes.normal_npc_racer import NormalNpc
 from classes.npc_classes.hard_npc_racer import HardNpc
-from classes.npc_classes.npc_racer import Npc_racer
+from classes.npc_classes.npc_racer import NpcRacer
 
 
 class GameManager:

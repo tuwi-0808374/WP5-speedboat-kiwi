@@ -1,9 +1,9 @@
 import pygame
 
-from classes.npc_classes.npc_racer import Npc_racer
+from classes.npc_classes.npc_racer import NpcRacer
 import random
 
-class EasyNpc(Npc_racer):
+class EasyNpc(NpcRacer):
     def __init__(self, position, screen, name):
         super().__init__(position, screen, name)
         self.movement_chance = 50

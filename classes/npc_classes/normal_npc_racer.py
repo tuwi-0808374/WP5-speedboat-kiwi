@@ -1,8 +1,7 @@
-from classes.npc_classes.npc_racer import Npc_racer
+from classes.npc_classes.smart_npc_racer import SmartNpc
 import pygame
-import random
 
-class NormalNpc(Npc_racer):
+class NormalNpc(SmartNpc):
     def __init__(self, position, screen, name):
         super().__init__(position, screen,name)
         self.hit_chance = 10
