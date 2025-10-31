@@ -28,3 +28,5 @@ Er is een baseclass RaceWay die gedeeltelijk abstract is en de gemeenschappelijk
 <img width="449" height="481" alt="image" src="https://github.com/user-attachments/assets/0022961d-c202-48bb-bf59-6e163c6c1919" />
 
 
+# Test Driven Development (TDD)
+wij hebben test driven developt door de testen te schrijven voor de implementatie. Daardoor konden wij meteen testen of de geschreven code correct werkt. Ook kwamen de testen handig van pas bij het mergen. Door de testen kon je snel ziet of de functionaliteiten nog werkten.
