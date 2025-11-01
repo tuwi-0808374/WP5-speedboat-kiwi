@@ -29,4 +29,13 @@ Er is een baseclass RaceWay die gedeeltelijk abstract is en de gemeenschappelijk
 
 
 # Test Driven Development (TDD)
-wij hebben test driven developt door de testen te schrijven voor de implementatie. Daardoor konden wij meteen testen of de geschreven code correct werkt. Ook kwamen de testen handig van pas bij het mergen. Door de testen kon je snel ziet of de functionaliteiten nog werkten.
+Wij hebben test driven development toegepast door testen te schrijven voor de implementatie. Daardoor konden wij meteen testen of de geschreven code correct werkte. Ook kwamen de testen handig van pas bij het mergen. Door de testen kon je snel zien of de functionaliteiten nog werkten.
+
+# Procesgang en samenwerking
+<img width="1324" height="747" alt="Screenshot 2025-11-01 121251" src="https://github.com/user-attachments/assets/8c19d8df-f0a2-474b-b212-6e40b7fe6bc2" />
+
+Met pull requests hebben we goed samengewerkt. In elke PR beschreven we duidelijk waarom de verandering nodig was, wat er precies is aangepast en hoe dit getest kan worden (bijvoorbeeld met test_valid_race_way_created). Dit zorgde voor overzicht, makkelijke reviews, geen grote merge conflicts en een stabiele codebase.
+
+<img width="1222" height="560" alt="image" src="https://github.com/user-attachments/assets/0dabff52-5ef6-4886-968e-52aa0aeb74c9" />
+
+We hebben samengewerkt met andere groepen door hen te vragen onze pull requests te reviewen. We hebben bijvoorbeeld Noortje gevraagd om feedback te geven. Dit leverde een aantal suggesties op zoals het aanpassen van de countdown. Door deze reviews is de code beter geworden.
