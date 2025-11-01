@@ -1,5 +1,4 @@
 import pygame
-
 from classes.npc_classes.npc_racer import NpcRacer
 import random
 
@@ -18,7 +17,6 @@ class EasyNpc(NpcRacer):
             self.randomised_movement()
 
     def randomised_movement(self):
-        self.move_right()
         if random.randrange(1,100) < self.movement_chance:
             self.velocity[1]=0
             random.choice((self.move_up, self.move_down))()
