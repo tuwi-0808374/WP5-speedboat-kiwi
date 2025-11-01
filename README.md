@@ -1,5 +1,5 @@
 # Ocean Racer
-Ocean Racer is een top-down racegame waarin je met een speedboot tegen AI-tegenstanders racet over een scrollend waterparcours; je bestuurt gas, rem en stuur via toetsduur, moet binnen de tijd als eerste finishen en ziet positie en timer in beeld. De game is ontwikkeld als school project.
+Ocean Racer is een top-down racegame waarin je met een speedboot de strijd aangaat tegen AI-tegenstanders op een scrollend waterparcours. Je bestuurt je boot met het toetsenbord om gas te geven en te sturen. Het doel is om binnen de tijd als eerste de finish te bereiken. Tijdens het racen zie je je huidige positie en een timer in beeld. Na de finish worden de tijden van jou en de andere racers één voor één getoond.
 
 [hier is een video van hoe het spel eruit ziet](https://youtube.com/shorts/3m7pKCtcfYo)
 
@@ -101,3 +101,4 @@ Met pull requests hebben we goed samengewerkt. In elke PR beschreven we duidelij
 <img width="1222" height="560" alt="image" src="https://github.com/user-attachments/assets/0dabff52-5ef6-4886-968e-52aa0aeb74c9" />
 
 We hebben samengewerkt met andere groepen door hen te vragen onze pull requests te reviewen. We hebben bijvoorbeeld Noortje gevraagd om feedback te geven. Dit leverde een aantal suggesties op zoals het aanpassen van de countdown. Door deze reviews is de code beter geworden.
+
