@@ -1,6 +1,63 @@
 # Ocean Racer
 Ocean Racer is een top-down racegame waarin je met een speedboot tegen AI-tegenstanders racet over een scrollend waterparcours; je bestuurt gas, rem en stuur via toetsduur, moet binnen de tijd als eerste finishen en ziet positie en timer in beeld. De game is ontwikkeld als school project.
 
+[hier is een video van hoe het spel eruit ziet](https://youtube.com/shorts/3m7pKCtcfYo)
+
+
+# Installatie (Windows & macOS)
+
+Volg deze stappen om het project lokaal te installeren en uit te voeren.
+
+## Vereisten
+- **Python 3.13** moet geïnstalleerd zijn.  
+  Download: [https://www.python.org/downloads/](https://www.python.org/downloads/)
+
+### 1. Ga naar de projectmap
+
+### 2. Virtuele omgeving aanmaken
+#### Windows
+```bash
+python -m venv venv
+```
+
+#### macOS
+```bash
+python3 -m venv venv
+```
+
+
+
+### 3. Activeer de virtuele omgeving
+
+#### Windows (PowerShell)
+```bash
+.\venv\Scripts\Activate
+```
+
+#### macOS / Linux
+```bash
+source venv/bin/activate
+```
+
+Na activatie zie je `(venv)` vooraan in je terminal.
+
+### 4. Installeer vereisten
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Start de applicatie
+```bash
+python main.py
+```
+
+of op macOS:
+```bash
+python3 main.py
+```
+
+---
+
 # Features
   - AI tegenstanders in verschillende moeilijkheidsgraden
   - AI brein, ontwijkings mechanisme van obstacles
@@ -8,6 +65,8 @@ Ocean Racer is een top-down racegame waarin je met een speedboot tegen AI-tegens
   - Automatisch scrollende camera die de player raceboot bijhoudt
   - Bij de finish zijn de tijden te zien van alle racers
   - Race parkour uniek voor elke moeilijkheids graad
+
+---
 
 # Objectgeoriënteerd ontwerp (OOP, UML, SOLID)
 
@@ -19,7 +78,7 @@ SOLID diagram
 
 Er is een baseclass RaceWay die gedeeltelijk abstract is en de gemeenschappelijke logica bevat, zoals het toevoegen van start- en finishblokken. Door deze opzet hoef je alleen een child class te dupliceren en aan te passen om een nieuwe moeilijkheidsgraad toe te voegen bijvoorbeeld RaceWayExtreme. Deze refactor heeft gezorgd voor een schone structuur zonder een brij aan if-else-statements. Bestaande code hoeft nauwelijks aangepast te worden en het systeem is nu extendable: nieuwe varianten kunnen worden geïntroduceerd zonder de huidige logica te verstoren.
 
-
+---
 
 # Sprint planning
 
@@ -27,9 +86,12 @@ Er is een baseclass RaceWay die gedeeltelijk abstract is en de gemeenschappelijk
 
 <img width="449" height="481" alt="image" src="https://github.com/user-attachments/assets/0022961d-c202-48bb-bf59-6e163c6c1919" />
 
+---
 
 # Test Driven Development (TDD)
 Wij hebben test driven development toegepast door testen te schrijven voor de implementatie. Daardoor konden wij meteen testen of de geschreven code correct werkte. Ook kwamen de testen handig van pas bij het mergen. Door de testen kon je snel zien of de functionaliteiten nog werkten.
+
+---
 
 # Procesgang en samenwerking
 <img width="1324" height="747" alt="Screenshot 2025-11-01 121251" src="https://github.com/user-attachments/assets/8c19d8df-f0a2-474b-b212-6e40b7fe6bc2" />
