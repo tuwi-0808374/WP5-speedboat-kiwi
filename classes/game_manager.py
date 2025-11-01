@@ -21,20 +21,18 @@ class GameManager:
         self.set_difficulty = Difficulty.HARD
         self.running = True
         self.game_state = StateManager()
-        self.setup()
         self.background = Background(self.screen)
         self.clock = pygame.time.Clock()
         self.start_time = pygame.time.get_ticks()
         self.count_down = 3
-
         self.level_manager = LevelManager()
-        self.race_way = self.level_manager.create_race_way(10, Difficulty.NORMAL)
-        self.place_race_way()
-
+        self.setup()
         self.particle_system = ParticleSystem(self)
         self.main_menu = MainMenu(self)
         self.game_state.set_state(GameState.MAIN_MENU)
         self.end_screen = EndScreen(self)
+
+
 
     def setup(self):
         self.npc_racers = pygame.sprite.Group()
@@ -44,6 +42,8 @@ class GameManager:
         self.game_objects = pygame.sprite.Group()
         self.game_object_list = []
         self.finish_objects = pygame.sprite.Group()
+        self.race_way = self.level_manager.create_race_way(10, self.set_difficulty)
+        self.place_race_way()
 
 
     def restart_race(self):
