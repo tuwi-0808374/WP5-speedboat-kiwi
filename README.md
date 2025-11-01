@@ -102,3 +102,12 @@ Met pull requests hebben we goed samengewerkt. In elke PR beschreven we duidelij
 
 We hebben samengewerkt met andere groepen door hen te vragen onze pull requests te reviewen. We hebben bijvoorbeeld Noortje gevraagd om feedback te geven. Dit leverde een aantal suggesties op zoals het aanpassen van de countdown. Door deze reviews is de code beter geworden.
 
+# Innovatie en uitbreiding van de basisopdracht
+Voor deze werkplaats hebben wij de casus uitgevoerd en nog meer, je kan de moeilijkheidsgraat kiezen, hier door worden de levels moeilijker en 
+de ai worden slimmer, van willekurige bewegingen naar actief na denken over hoe ze een obstakel kunnen ontwijken. Je huidige positie wordt nu continue aangegeven, en nadat je over de finsihlijn bent word de leaderboard getoond met tijden van alle racers.
+
+Ook hebben wij niet alleen unit-tests, maar ook integratietests voor gameplaycomponenten.
+Voorbeelden: test_valid_race_way_created, tests voor physics-respons, AI-gedrag en racelogica.
+Dit zorgt voor betrouwbare code, snelle debugging en veilige merges tijdens samenwerking.
+Iedere feature werd geïmplementeerd via een pull request met duidelijke beschrijving en testuitleg.
+Andere teamleden en soms externe studenten (zoals Noortje) hebben code gereviewd.

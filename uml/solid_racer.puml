@@ -1,0 +1,46 @@
+@startuml
+title Racer - SOLID Extendable
+
+class player
+class EasyNpc
+class NormalNpc
+class HardNpc
+
+abstract class Racer {
+    + initial_render()
+    + move_right()
+    + move_up()
+    + move_down()
+    + collision_response()
+    + reached_finish()
+}
+
+abstract class NpcRacer{
+    + brain()
+}
+abstract class SmartNpc {
+    + draw_vision_square()
+    + draw_row_vision_squares()
+    + move_according_current_position()
+}
+Racer <|-- player
+Racer <|-- NpcRacer
+
+NpcRacer <|-- EasyNpc
+
+NpcRacer <|-- SmartNpc
+SmartNpc <|-- NormalNpc
+SmartNpc <|-- HardNpc
+
+
+
+
+note as difficulty
+  Als er een nieuwe difficulty is,
+  kan je ook een nieuwe racer toevoegen.
+end note
+
+NpcRacer .. difficulty
+SmartNpc .. difficulty
+
+@enduml
