@@ -1,40 +1,54 @@
-from classes.npc_racer import Npc
-from constants import Difficulty
-
-import pytest
+from classes.npc_classes.normal_npc_racer import NormalNpc
 import pygame
-
-class TestGameManager():
-    def __init__(self):
-        self.set_difficulty = Difficulty.EASY
+import pytest
 
 @pytest.fixture
-def npc_racer():
-    pygame.init()
-    screen = pygame.display.set_mode((100, 100))
-    game_manager = TestGameManager()
-    npc = Npc((0, 0), screen, 'test racer', difficulty=game_manager.set_difficulty)
-    yield npc
-    pygame.quit()
+def normal_npc():
+    screen = pygame.display.set_mode((200, 200))
+    n = NormalNpc((0, 100), screen, 'test racer')
+    yield n
+
+def test_normal_npc_find_path(normal_npc):
+    mock_game_object_list = [
+        (200, 0, 50, 50),
+        (200, 50, 50, 50)
+    ]
+    mock_vision = 200
+    path = normal_npc.draw_row_vision_squares(mock_vision, mock_game_object_list)
+    assert path, 'path is set'
+
+def test_move_according_current_position_up(normal_npc):
+    mock_game_object_list = [
+        (200, 50, 50, 50),
+        (200, 100, 50, 50),
+        (200, 150, 50, 50),
+    ]
+    mock_vision = 200
+    path = normal_npc.draw_row_vision_squares(mock_vision, mock_game_object_list)
+    normal_npc.move_according_current_position(path)
+    assert normal_npc.velocity[1] < 0 , "viable path is above the npc"
 
 
-def test_set_difficulty(npc_racer):
-    npc_racer.set_difficulty()
-    assert npc_racer.hit_chance == 60, "npc got difficulty from gamemanager"
+def test_move_according_current_position_down(normal_npc):
+    mock_game_object_list = [
+        (200, 0, 50, 50),
+        (200, 50, 50, 50),
+        (200, 100, 50, 50),
+    ]
+    mock_vision = 200
+    path = normal_npc.draw_row_vision_squares(mock_vision, mock_game_object_list)
+    normal_npc.move_according_current_position(path)
+    assert normal_npc.velocity[1] > 0, "viable path is above the npc"
 
-def test_randomised_hit_chance(npc_racer):
-    amount_right = []
-    npc_racer.set_difficulty()
-    for x in range(10):
-        amount = 0
-        for i in range(10000):
-            if npc_racer.randomised_hit_chance():
-                amount += 1
-        if amount > 5500 and amount < 6500:
-            amount_right.append(True)
-        else:
-            amount_right.append(False)
-    # 9 / 10 moeten goed zijn,
-    # stel dat er een onmogelijk lage kans
-    # dat er eentje alleen maar goed was of alleen maar fout filtert deze het er uit
-    assert sum(amount_right) >= 9, "the random hit chance works"
+
+def test_move_according_current_position(normal_npc):
+    mock_game_object_list = [
+        (200, 0, 50, 50),
+        (200, 50, 50, 50),
+        (200, 150, 50, 50),
+        (200, 200, 50, 50),
+    ]
+    mock_vision = 200
+    path = normal_npc.draw_row_vision_squares(mock_vision, mock_game_object_list)
+    normal_npc.move_according_current_position(path)
+    assert normal_npc.velocity[1] == 0, "viable path is in front of the npc"
