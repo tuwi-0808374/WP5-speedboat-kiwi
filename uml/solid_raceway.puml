@@ -1,0 +1,27 @@
+@startuml
+title RaceWay - SOLID Extendable
+
+abstract class RaceWay {
+  +generate_race_way()
+}
+
+class RaceWayEasy
+class RaceWayNormal
+class RaceWayHard
+
+class LevelManager {
+  +create_race_way(length, difficulty) : RaceWay
+}
+
+RaceWay <|-- RaceWayEasy
+RaceWay <|-- RaceWayNormal
+RaceWay <|-- RaceWayHard
+
+LevelManager --> RaceWay : retourneert
+
+note bottom of RaceWay
+  Nieuwe difficulty?
+  Voeg klasse toe!
+end note
+
+@enduml

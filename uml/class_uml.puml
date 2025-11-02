@@ -23,9 +23,31 @@ class LevelManager {
   -level_blocks : List[LevelBlock]
   +__init__()
   +load_level_data()
-  +generate_race_way(length: int, difficulty: Difficulty)
+  +create_race_way(length: int, difficulty: Difficulty)
   +get_finish_block()
   +get_start_block()
+}
+
+abstract class RaceWay {
+  -level_data : list
+  -length : int
+  -level_blocks : list[LevelBlock]
+  +__init__(level_data, length)
+  +{abstract} generate_race_way()
+  +get_finish_block()
+  +get_start_block()
+}
+
+class RaceWayEasy {
+  +generate_race_way()
+}
+
+class RaceWayNormal {
+  +generate_race_way()
+}
+
+class RaceWayHard {
+  +generate_race_way()
 }
 
 abstract class GameObject {
@@ -41,64 +63,20 @@ abstract class GameObject {
 
 class Rock {
   -sprite_image : pygame.Surface
-  +__init__(position, screen)
+  +__init__(position, screen, target)
   +draw(screen, render_pos)
 }
 
 class Finish {
   -sprite_image : pygame.Surface
-  +__init__(position, screen)
+  +__init__(position, screen, player)
   +draw(screen, render_pos)
 }
 
 class Racer {
--velocity : list[integer,integer]
--max_speed : integer
--max_vertical_speed : integer
--acceleration : float
--vertical_acceleration : float
--name : string
--sprite_width : integer
--sprite_height : integer
--position_x : integer
--position_y : integer
--finished: boolean
--finished_time : integer
--idle_sprite_frames = list[]
--sprite_frames = list[]
--cool_down = integer
--idle_cool_down = integer
--last_updated_time = integer
--idle_frame_index = integer
--movement_frame_index = integer
-+__init__(position, screen)
-+initial_render()
-+move_right()
-+move_up()
-+move_down()
-+collisie_response()
-+draw(render_pos)
-+reached_finish(finished_time)
-}
-
-class Npc {
--hit_chance: integer
--difficulty: string
--path : list[]
--screen_height : integer
--ray_points : integer
--vision_square : pygame.Rect
--vision_square_list : list[]
--current_target : list[x, y]
-+__init__(position, screen)
-+set_difficulty()
-+draw_vision_square(x,y)
-+draw_row_vision_squares(vision_x,game_object_list)
-+brain(game_object_list)
-+move_according_current_position(vision_list)
-+randomised_hit_chance()
-  -velocity : list[integer]
-  -max_speed : integer
+  -velocity : list[integer,integer]
+  -max_speed : int
+  -max_vertical_speed : int
   -acceleration : float
   -vertical_acceleration : float
   -name : string
@@ -106,68 +84,75 @@ class Npc {
   -sprite_height : integer
   -position_x : integer
   -position_y : integer
-  -finished : boolean
+  -finished: boolean
   -finished_time : float
-  -idle_sprite_frames : list[pygame.Surface]
-  -sprite_frames : list[pygame.Surface]
-  -cool_down : integer
-  -idle_cool_down : integer
-  -last_updated_time : integer
-  -idle_frame_index : integer
-  -movement_frame_index : integer
+  -idle_sprite_frames : list
+  -sprite_frames : list
+  -cool_down : int
+  -idle_cool_down : int
+  -last_updated_time : int
+  -idle_frame_index : int
+  -movement_frame_index : int
   +__init__(position, screen)
   +initial_render()
   +move_right()
   +move_up()
   +move_down()
-  +collision_response()
-  +update()
+  +collisie_response()
   +draw(render_pos)
   +reached_finish(finished_time)
+  +update()
 }
 
 class NPCRacer {
+  -name : string
   -difficulty : Difficulty
-  -hit_chance : integer
-  -top_vision_square : pygame.Rect
-  -middle_vision_square : pygame.Rect
-  -bottom_vision_square : pygame.Rect
-  -in_the_way : boolean
+  -hit_chance : int
+  -path : list
+  -screen_height : int
+  -ray_points : int
+  -vision_square : pygame.Rect
+  -vision_square_list : list
+  -current_target : list[int,int]
   +__init__(position, screen, name, difficulty)
   +set_difficulty()
   +draw_vision_square(x, y)
-  +brain(screen, game_object_list)
-  +move_according_current_position(y, screen, game_object_list)
+  +draw_row_vision_squares(vision_x, game_object_list)
+  +brain(game_object_list)
+  +move_according_current_position(vision_list)
   +randomised_hit_chance()
+  +update()
 }
 
 class Player {
   -name : string
-  -vertical_speed : integer
   +__init__(position, screen)
   +handle_input(keys)
+  +update()
 }
 
 class GameManager {
   -screen : pygame.Surface
-  -player : Player
-  -npc_racers : pygame.sprite.Group
-  -all_racers : pygame.sprite.Group
-  -background : Background
+  -ui : UI
+  -set_difficulty : Difficulty
   -running : boolean
   -game_state : StateManager
+  -background : Background
   -clock : pygame.time.Clock
-  -start_time : integer
+  -start_time : int
   -level_manager : LevelManager
+  -race_way : RaceWay
+  -player : Player
+  -NPCRacer_racers : pygame.sprite.Group
+  -all_racers : pygame.sprite.Group
   -game_objects : pygame.sprite.Group
   -game_object_list : list[pygame.Rect]
   -finish_objects : pygame.sprite.Group
-  -set_difficulty : Difficulty
   -particle_system : ParticleSystem
   +__init__()
   +setup()
   +restart_race()
-  +create_race_way()
+  +place_race_way()
   +handle_input()
   +update()
   +render()
@@ -179,8 +164,8 @@ class GameManager {
 class StateManager {
   -game_state : GameState
   +__init__()
-  +set_game_state(game_state: GameState)
-  +get_game_state()
+  +set_state(game_state: GameState)
+  +get_state()
   +set_settings()
   +get_settings()
   +pause_game()
@@ -237,18 +222,23 @@ enum GameState {
   PLAYER_FINISHED
 }
 
+RaceWay <|-- RaceWayEasy
+RaceWay <|-- RaceWayNormal
+RaceWay <|-- RaceWayHard
 Racer <|-- NPCRacer
 Racer <|-- Player
 GameObject <|-- Rock
 GameObject <|-- Finish
+GameManager o--> "1" UI
 GameManager o--> "1" Player
 GameManager o--> "1*" NPCRacer
 GameManager o--> "1" Background
-GameManager o--> "1" UI
 GameManager o--> "1" StateManager
 GameManager o--> "1" LevelManager
+GameManager o--> "1" RaceWay
 GameManager o--> "1" ParticleSystem
 LevelManager o--> "*" LevelBlock
+RaceWay o--> "*" LevelBlock
 ParticleSystem o--> "*" Particle
 Racer o--> "1" Sprite_loader
 
