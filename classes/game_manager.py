@@ -54,7 +54,6 @@ class GameManager:
 
     def restart_race(self):
         self.setup()
-        self.place_race_way()
 
     def place_race_way(self):
         race_way = self.race_way.level_blocks
